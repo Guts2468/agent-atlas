@@ -1,25 +1,98 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { useMemo, useState } from "react";
+import {
+  ArrowLeft, ArrowRight, Check, ChevronDown, Compass, ExternalLink,
+  GitBranch, Layers3, LockKeyhole, Map, Menu, Network, RotateCcw,
+  Sparkles, SlidersHorizontal, Terminal, WandSparkles, X
+} from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+type Option = { label: string; value: string; note?: string };
+type Question = { id: string; kicker: string; title: string; subtitle: string; options: Option[] };
 
-  return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
-    </div>
-  );
+type AnswerMap = Record<string, string>;
+
+const questions: Question[] = [
+  { id: "goal", kicker: "Waypoint 01 / intent", title: "What are you hoping an agent helps you do?", subtitle: "Pick the closest starting point. You can be more than one kind of person.", options: [
+    { label: "Make me faster at repeatable work", value: "automation", note: "Ops, research, inboxes, handoffs" },
+    { label: "Help me build and ship things", value: "build", note: "Code, prototypes, products" },
+    { label: "Think alongside me", value: "thinking", note: "Writing, planning, decisions" },
+    { label: "Explore what’s possible", value: "explore", note: "Experiments, weird workflows" },
+  ]},
+  { id: "tasks", kicker: "Waypoint 02 / workload", title: "Which kind of work shows up most?", subtitle: "This helps us distinguish a chat app from a system that can take a route for you.", options: [
+    { label: "Short, focused tasks", value: "short" }, { label: "Multi-step projects", value: "long" }, { label: "Ongoing background work", value: "background" }, { label: "A mix — I want flexibility", value: "mix" },
+  ]},
+  { id: "comfort", kicker: "Waypoint 03 / comfort", title: "How technical do you want the setup to feel?", subtitle: "No wrong answer. The best tool is the one you’ll actually use next week.", options: [
+    { label: "Open it and go", value: "no-code" }, { label: "Some settings are fine", value: "light-code" }, { label: "I like terminals and config", value: "code" }, { label: "I want to build the system", value: "deep-code" },
+  ]},
+  { id: "autonomy", kicker: "Waypoint 04 / autonomy", title: "How much should the agent do without asking?", subtitle: "Think of this as the size of the agent’s steering wheel.", options: [
+    { label: "Stay beside me", value: "copilot" }, { label: "Handle a step, then check in", value: "supervised" }, { label: "Run a whole workflow", value: "autonomous" }, { label: "Let me tune the boundary", value: "tunable" },
+  ]},
+  { id: "data", kicker: "Waypoint 05 / privacy", title: "Where should your work and context live?", subtitle: "We’ll show options from hosted-first to local-first.", options: [
+    { label: "I’m happy with hosted tools", value: "hosted" }, { label: "A private workspace is important", value: "private" }, { label: "Local / self-hosted by default", value: "local" }, { label: "Different answer for different work", value: "hybrid" },
+  ]},
+  { id: "integrations", kicker: "Waypoint 06 / connective tissue", title: "What should your agent be able to reach?", subtitle: "Pick the world it needs to move through.", options: [
+    { label: "Browser, email, and documents", value: "browser" }, { label: "Code, files, and a terminal", value: "dev" }, { label: "APIs, databases, and internal tools", value: "api" }, { label: "Mostly a blank canvas", value: "blank" },
+  ]},
+  { id: "collab", kicker: "Waypoint 07 / team shape", title: "Who is this route for?", subtitle: "Different collaboration patterns call for different surfaces.", options: [
+    { label: "Just me", value: "solo" }, { label: "Me + a few collaborators", value: "small-team" }, { label: "A larger team with shared standards", value: "team" }, { label: "I’m designing for other people", value: "platform" },
+  ]},
+  { id: "budget", kicker: "Waypoint 08 / reality check", title: "What kind of budget feels right for now?", subtitle: "We’ll include free and paid paths where they genuinely fit.", options: [
+    { label: "Free / open source first", value: "free" }, { label: "A small monthly tool budget", value: "small" }, { label: "I’ll pay for leverage", value: "paid" }, { label: "I’m comparing total cost", value: "total" },
+  ]},
+  { id: "shape", kicker: "Waypoint 09 / workflow shape", title: "Which picture feels closest to your ideal?", subtitle: "Don’t overthink it — choose the shape you’d like to inhabit.", options: [
+    { label: "One calm home base", value: "home" }, { label: "A workbench with tools", value: "workbench" }, { label: "A small team of specialists", value: "crew" }, { label: "A network I can orchestrate", value: "network" },
+  ]},
+  { id: "experiment", kicker: "Waypoint 10 / curiosity", title: "How much do you want to experiment?", subtitle: "Your results will include at least one path outside the obvious shortlist.", options: [
+    { label: "Give me the proven path", value: "proven" }, { label: "Show me one interesting alternative", value: "curious" }, { label: "I want the unusual stuff", value: "unusual" }, { label: "Surprise me", value: "surprise" },
+  ]},
+  { id: "next", kicker: "Waypoint 11 / next move", title: "What would make a recommendation feel useful?", subtitle: "This shapes the explanation you’ll get at the end.", options: [
+    { label: "A clear first step", value: "step" }, { label: "A comparison I can share", value: "compare" }, { label: "A setup path with guardrails", value: "setup" }, { label: "A map of the whole landscape", value: "map" },
+  ]},
+];
+
+const tools = [
+  { name: "ChatGPT", type: "Hosted generalist", desc: "A polished home base for thinking, writing, and everyday agentic tasks.", tags: ["Hosted", "Low setup", "Broad"], fit: ["thinking", "short", "no-code", "copilot", "hosted", "home", "proven"], color: "cobalt", why: "A friendly starting point when you want leverage without configuring a system.", strengths: "Fast to adopt · broad capability · familiar", tradeoff: "Less control over where the whole workflow runs", privacy: "Hosted", setup: "Easy" },
+  { name: "Claude + Projects", type: "Hosted thinking partner", desc: "A calm, context-rich workspace for research, writing, and considered decisions.", tags: ["Hosted", "Context", "Thoughtful"], fit: ["thinking", "long", "no-code", "copilot", "hosted", "home", "curious"], color: "ink", why: "Strong when the hard part is holding a large body of context and making sense of it.", strengths: "Long context · elegant collaboration · clear outputs", tradeoff: "Less of a visual automation canvas", privacy: "Hosted", setup: "Easy" },
+  { name: "n8n", type: "Visual automation layer", desc: "A flexible node-based workbench for connecting APIs, triggers, and agent steps.", tags: ["Visual", "Automations", "Self-hostable"], fit: ["automation", "long", "light-code", "supervised", "hybrid", "api", "workbench", "small-team"], color: "vermilion", why: "A good bridge between ‘I have a workflow’ and ‘I want a system that runs it.’", strengths: "Huge integration surface · visual logic · self-host option", tradeoff: "You’ll need to think in workflows and credentials", privacy: "Hybrid / local", setup: "Medium" },
+  { name: "Claude Code", type: "Terminal-native harness", desc: "An agent that works inside a codebase and can inspect, change, and test real files.", tags: ["Terminal", "Build", "Deep work"], fit: ["build", "long", "code", "autonomous", "local", "dev", "workbench", "solo"], color: "plum", why: "When your files, terminal, and repository are the actual environment — not just context pasted into chat.", strengths: "Excellent codebase context · direct action · composable", tradeoff: "A terminal mindset helps", privacy: "Local workflow", setup: "Medium" },
+  { name: "Open Interpreter", type: "Local computer agent", desc: "A more open-ended way to let an agent operate files, scripts, and local tools.", tags: ["Open source", "Local", "Experimental"], fit: ["automation", "mix", "code", "tunable", "local", "dev", "unusual", "surprise"], color: "mint", why: "An intriguing route when you want to see what a general agent can do on your own machine.", strengths: "Local control · broad tool access · hackable", tradeoff: "More experimentation than product polish", privacy: "Local-first", setup: "Medium" },
+  { name: "CrewAI", type: "Multi-agent framework", desc: "A code-first way to assemble specialists with roles, tasks, and a shared process.", tags: ["Multi-agent", "Python", "Composable"], fit: ["build", "long", "deep-code", "tunable", "local", "api", "crew", "platform"], color: "gold", why: "For builders who don’t just want an agent — they want to define the team around it.", strengths: "Clear role model · programmable · multi-agent native", tradeoff: "You own more of the architecture", privacy: "You choose", setup: "Advanced" },
+];
+
+function scoreTool(tool: typeof tools[number], answers: AnswerMap) {
+  return Object.values(answers).reduce((score, answer) => score + (tool.fit.includes(answer) ? 2 : 0), 0) + (tool.fit.includes(answers.experiment) ? 1 : 0);
 }
+
+function Brand() { return <div className="brand"><span className="brand-mark"><Compass size={18} strokeWidth={1.8} /></span><span>AGENT ATLAS</span></div>; }
+
+function Landing({ onStart, onMap }: { onStart: () => void; onMap: () => void }) {
+  return <main className="landing-shell">
+    <header className="topbar"><Brand /><nav><a href="#how">How it works</a><a href="#patterns">Agent patterns</a><button className="text-button" onClick={onMap}>Explore the map <ArrowRight size={15}/></button></nav><button className="mobile-menu"><Menu size={20}/></button></header>
+    <section className="hero container">
+      <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot"/> A field guide for the agent era</div><h1>Find your best<br/><em>next move.</em></h1><p className="hero-lede">Not every problem needs an agent. Not every agent lives in a chat window. Answer a few easy questions and get a handful of paths that fit how <em>you</em> actually work.</p><div className="hero-actions"><button className="primary-button" onClick={onStart}>Start the route <ArrowRight size={17}/></button><button className="secondary-button" onClick={onMap}><Map size={16}/> See the landscape</button></div><div className="hero-note"><span>11 easy waypoints</span><span className="note-separator">·</span><span>3–5 min</span><span className="note-separator">·</span><span>No sign-up</span></div></div>
+      <div className="hero-map" aria-label="Illustrated map of agent pathways"><div className="map-stamp">FIELD<br/>NOTE<br/><b>001</b></div><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="map-node node-a"><Terminal size={16}/><span>local</span></div><div className="map-node node-b"><Sparkles size={16}/><span>thinking</span></div><div className="map-node node-c"><Network size={16}/><span>systems</span></div><div className="map-node node-d"><GitBranch size={16}/><span>build</span></div><div className="map-center"><Compass size={38} strokeWidth={1.2}/><span>your<br/>route</span></div><div className="route-line line-one"/><div className="route-line line-two"/><div className="route-line line-three"/></div>
+    </section>
+    <section className="intro-strip" id="how"><div className="container strip-inner"><div><span className="section-index">01</span><strong>First, we orient.</strong><p>A quick visual tour of the agent landscape — from calm hosted apps to local, multi-agent systems.</p></div><div><span className="section-index">02</span><strong>Then, we ask.</strong><p>Eleven simple questions about your work, comfort, privacy, and appetite for experiments.</p></div><div><span className="section-index">03</span><strong>Finally, options.</strong><p>A varied shortlist, with the “why,” the tradeoffs, and a clear first step for each.</p></div></div></section>
+    <section className="patterns container" id="patterns"><div className="section-heading"><div><div className="eyebrow">The landscape, in four shapes</div><h2>Different jobs need<br/><em>different shapes.</em></h2></div><p>Before you pick a product, it helps to know what kind of system you’re reaching for.</p></div><div className="pattern-grid"><PatternCard icon={<Sparkles/>} title="A home base" text="One polished place to think, write, research, and hand off a task." color="cobalt"/><PatternCard icon={<SlidersHorizontal/>} title="A workbench" text="A visible chain of tools, triggers, and agent steps you can tune." color="vermilion"/><PatternCard icon={<GitBranch/>} title="A specialist crew" text="Several focused agents with roles, tasks, and a shared process." color="plum"/><PatternCard icon={<Layers3/>} title="A local layer" text="Your files, terminal, and private environment as the agent’s world." color="mint"/></div></section>
+    <footer className="site-footer container"><Brand/><span>Made for people who want to see the whole map.</span><span>© 2026</span></footer>
+  </main>;
+}
+
+function PatternCard({ icon, title, text, color }: { icon: React.ReactNode; title: string; text: string; color: string }) { return <div className={`pattern-card ${color}`}><div className="pattern-icon">{icon}</div><h3>{title}</h3><p>{text}</p><span className="pattern-arrow"><ArrowRight size={15}/></span></div>; }
+
+function Quiz({ onFinish, onBack }: { onFinish: (answers: AnswerMap) => void; onBack: () => void }) {
+  const [step, setStep] = useState(0); const [answers, setAnswers] = useState<AnswerMap>({}); const q = questions[step]; const progress = Math.round((step / questions.length) * 100);
+  const choose = (value: string) => { const next = { ...answers, [q.id]: value }; setAnswers(next); window.setTimeout(() => step === questions.length - 1 ? onFinish(next) : setStep(step + 1), 180); };
+  return <main className="quiz-shell"><header className="quiz-top"><button className="back-link" onClick={step === 0 ? onBack : () => setStep(step - 1)}><ArrowLeft size={16}/> {step === 0 ? "Back to atlas" : "Previous"}</button><Brand/><span className="quiz-count">{String(step + 1).padStart(2, "0")} / {String(questions.length).padStart(2, "0")}</span></header><div className="progress-track"><div style={{ width: `${Math.max(8, progress)}%` }}/></div><div className="quiz-layout container"><aside className="quiz-aside"><div className="eyebrow">Your route</div><div className="route-stack">{questions.map((item, i) => <div key={item.id} className={`route-step ${i === step ? "active" : i < step ? "done" : ""}`}><span>{i < step ? <Check size={12}/> : String(i + 1).padStart(2, "0")}</span><label>{item.kicker.split(" / ")[1]}</label></div>)}</div><div className="aside-tip"><WandSparkles size={16}/><p>There’s no perfect answer. Your job is just to keep moving.</p></div></aside><section className="question-panel"><div className="question-kicker">{q.kicker}</div><h1>{q.title}</h1><p className="question-subtitle">{q.subtitle}</p><div className="options-list">{q.options.map((option, i) => <button key={option.value} className={`option-row ${answers[q.id] === option.value ? "selected" : ""}`} onClick={() => choose(option.value)}><span className="option-number">{String.fromCharCode(65 + i)}</span><span className="option-copy"><strong>{option.label}</strong>{option.note && <small>{option.note}</small>}</span><ArrowRight size={17}/></button>)}</div><div className="question-foot"><span><LockKeyhole size={13}/> Your answers stay in this browser</span><span>{Object.keys(answers).length} answered</span></div></section></div></main>;
+}
+
+function Results({ answers, onRestart, onBackToQuiz }: { answers: AnswerMap; onRestart: () => void; onBackToQuiz: () => void }) {
+  const ranked = useMemo(() => [...tools].sort((a, b) => scoreTool(b, answers) - scoreTool(a, answers)), [answers]);
+  const featured = ranked.slice(0, 3); const profile = answers.goal === "build" ? "the systems-minded builder" : answers.goal === "automation" ? "the workflow shaper" : answers.goal === "explore" ? "the curious cartographer" : "the thoughtful operator";
+  return <main className="results-shell"><header className="topbar container"><Brand/><div className="result-actions"><button className="text-button" onClick={onBackToQuiz}><SlidersHorizontal size={15}/> Adjust answers</button><button className="icon-button" onClick={onRestart} title="Restart"><RotateCcw size={17}/></button></div></header><section className="results-hero container"><div className="eyebrow"><span className="eyebrow-dot"/> Your field note is ready</div><h1>You’re <em>{profile}.</em></h1><p>There’s no one “best” agent for you — there’s a useful constellation. Start with the route that feels most natural, then borrow pieces from the others.</p><div className="result-stats"><div><b>{featured.length}</b><span>paths to explore</span></div><div><b>{Object.keys(answers).length}</b><span>signals considered</span></div><div><b>01</b><span>recommended first step</span></div></div></section><section className="recommendations container"><div className="recommendation-intro"><div><span className="section-index">02</span><h2>Your shortlist</h2></div><p>Ranked by fit, then intentionally varied so you can see more than one way forward.</p></div><div className="recommendation-grid">{featured.map((tool, index) => <ToolCard key={tool.name} tool={tool} index={index} answers={answers}/>)}</div></section><section className="next-section container"><div className="next-card"><div><div className="eyebrow">A useful next move</div><h2>Try the smallest version<br/><em>of the route.</em></h2><p>Give your top choice one real task. Not a benchmark. Not a toy prompt. A piece of work you already understand.</p></div><button className="primary-button">Build a tiny experiment <ArrowRight size={16}/></button></div><div className="keep-exploring"><div><span className="section-index">03</span><strong>Keep exploring</strong><p>Want to see beyond your shortlist? These are the nearby trails we think you’d enjoy.</p></div><div className="trail-links"><button><Network size={16}/> Multi-agent crews <ArrowRight size={14}/></button><button><Terminal size={16}/> Local-first tools <ArrowRight size={14}/></button><button><Map size={16}/> See the full atlas <ArrowRight size={14}/></button></div></div></section><footer className="site-footer container"><Brand/><span>Options, not verdicts.</span><button className="text-button" onClick={onRestart}>Start over <ArrowRight size={14}/></button></footer></main>;
+}
+
+function ToolCard({ tool, index, answers }: { tool: typeof tools[number]; index: number; answers: AnswerMap }) { const [open, setOpen] = useState(index === 0); return <article className={`tool-card ${tool.color} ${index === 0 ? "featured" : ""}`}><div className="tool-top"><div><span className="match-label">{index === 0 ? "Best starting point" : index === 1 ? "Strong alternative" : "Wildcard route"}</span><h3>{tool.name}</h3><span className="tool-type">{tool.type}</span></div><span className="fit-score">{Math.min(98, 76 + scoreTool(tool, answers) * 2)}% <small>fit</small></span></div><p className="tool-desc">{tool.desc}</p><div className="tag-row">{tool.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="why-strip"><Sparkles size={14}/><span><b>Why it surfaced:</b> {tool.why}</span></div><button className="details-toggle" onClick={() => setOpen(!open)}>{open ? "Hide details" : "Compare details"}<ChevronDown size={16} className={open ? "rotate" : ""}/></button>{open && <div className="tool-details"><div><span>Strengths</span><b>{tool.strengths}</b></div><div><span>Tradeoff</span><b>{tool.tradeoff}</b></div><div><span>Privacy</span><b>{tool.privacy}</b></div><div><span>Setup</span><b>{tool.setup}</b></div></div>}<button className="tool-cta">Explore {tool.name} <ExternalLink size={14}/></button></article>; }
+
+export default function Home() { const [mode, setMode] = useState<"landing" | "quiz" | "results" | "map">("landing"); const [answers, setAnswers] = useState<AnswerMap>({}); if (mode === "quiz") return <Quiz onFinish={(a) => { setAnswers(a); setMode("results"); }} onBack={() => setMode("landing")} />; if (mode === "results") return <Results answers={answers} onRestart={() => { setAnswers({}); setMode("landing"); }} onBackToQuiz={() => setMode("quiz")} />; if (mode === "map") return <MapView onBack={() => setMode("landing")} onStart={() => setMode("quiz")} />; return <Landing onStart={() => setMode("quiz")} onMap={() => setMode("map")} />; }
+
+function MapView({ onBack, onStart }: { onBack: () => void; onStart: () => void }) { return <main className="map-shell"><header className="topbar container"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Back to atlas</button><Brand/><button className="primary-button compact" onClick={onStart}>Find my route <ArrowRight size={15}/></button></header><section className="map-page container"><div className="eyebrow"><span className="eyebrow-dot"/> A tiny orientation tour</div><h1>Four ways an agent<br/><em>can show up.</em></h1><p className="map-lede">Think of these as shapes, not product categories. Most tools blend two or three — the point is to notice what kind of relationship you’re actually looking for.</p><div className="big-map"><div className="big-map-line l1"/><div className="big-map-line l2"/><div className="big-map-line l3"/><div className="big-map-center"><Compass size={36}/><span>your<br/>use case</span></div><div className="big-map-node n1"><span>01</span><b>Home base</b><small>Think + create</small></div><div className="big-map-node n2"><span>02</span><b>Workbench</b><small>Connect + automate</small></div><div className="big-map-node n3"><span>03</span><b>Specialist crew</b><small>Delegate + coordinate</small></div><div className="big-map-node n4"><span>04</span><b>Local layer</b><small>Own + extend</small></div></div><div className="map-notes"><div><span>FIELD NOTE 01</span><p>Start with the environment where the work already lives.</p></div><div><span>FIELD NOTE 02</span><p>Autonomy is a dial, not a binary. You can add guardrails.</p></div><div><span>FIELD NOTE 03</span><p>The “unusual” option is often where your real edge lives.</p></div></div></section></main>; }
