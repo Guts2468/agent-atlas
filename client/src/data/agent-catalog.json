@@ -574,7 +574,7 @@
       "why": "An approachable way to see the chain of retrieval, tools, prompts, and agent steps.",
       "strengths": "Visual composition · local install · app shipping path",
       "tradeoff": "Self-hosted maintenance and provider setup add complexity",
-      "sourceUrl": "https://docs.flowiseai.com/",
+      "sourceUrl": "https://github.com/FlowiseAI/Flowise",
       "verifiedOn": "2026-12-19",
       "status": "active"
     },
