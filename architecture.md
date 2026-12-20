@@ -42,3 +42,10 @@ A compact “AA” compass mark: two offset cobalt chevrons inside a circle, pai
 
 ## Signature brand color
 Atlas Cobalt #3158C8.
+
+## Data architecture
+The recommendation pool lives in one versioned JSON file at `client/src/data/agent-catalog.json`. Each record carries a primary pattern, fit signals, practical comparison tags, status, source URL, and verification date. The UI imports the catalog directly so refreshing the dataset does not require rewriting the recommendation cards.
+
+The questionnaire now has 15 waypoints. The final four ask about model exploration, creative making, favorite computer rabbit holes, what a user would show a friend, and comfort with the edge of the map. These answers use the same fit-signal scoring path as the work and privacy questions.
+
+Censorship posture is represented as a catalog field with a companion note. Tools that are wrappers, runtimes, UIs, or frameworks are marked model/provider-dependent rather than being assigned a universal refusal label. Lower-refusal services and behavior-editing techniques are kept as distinct entries with explicit status and tradeoff notes.

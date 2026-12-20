@@ -17,3 +17,17 @@ Agent Atlas helps people discover the ideal AI agent harness or agent app for th
 - Use only the confirmed design direction; do not add unrelated product scope.
 - Public, client-side experience; no login or database is needed for this first version.
 - Surface mainstream and less-mainstream options.
+
+## Catalog expansion
+- Maintain one versioned JSON catalog at `client/src/data/agent-catalog.json`.
+- The catalog exposes `version`, `lastUpdated`, `lastUpdatedLabel`, source policy, pattern definitions, and option records.
+- Each option includes cost, local/cloud posture, privacy/control, censorship posture, setup difficulty, ideal user, pattern, fit signals, source URL, verification date, and status.
+- Include mainstream, local-first, open-model, creative-generation, orchestration, coding-agent, personal-agent, and refusal-suppression research paths.
+- Keep archived or discontinued projects discoverable but do not recommend them as active starting points.
+
+## Off-spectrum discovery
+- Add four questions about computer hobbies, model rabbit holes, creative making, show-and-tell capabilities, and appetite for edge-of-map tools.
+- These answers must steer the same recommendation engine toward less-mainstream catalog options.
+
+## Publishing
+- Publish the current checkpoint so the site has a shareable public URL.
