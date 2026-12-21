@@ -1552,8 +1552,8 @@
         "macOS",
         "Windows"
       ],
-      "quickstartCommand": "curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/quickstart.sh | sh",
-      "quickstartSourceUrl": "https://docs.litellm.ai/docs/proxy/docker_quick_start",
+      "quickstartCommand": "pip install \"litellm[proxy]\"",
+      "quickstartSourceUrl": "https://docs.litellm.ai/docs/",
       "docsUrl": "https://docs.litellm.ai/docs/",
       "verifiedOnByField": {
         "officialHomepage": "2026-12-20",
