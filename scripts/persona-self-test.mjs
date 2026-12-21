@@ -3,6 +3,8 @@ import { resolve } from "node:path";
 
 const catalogPath = resolve(process.cwd(), "client/src/data/agent-catalog.json");
 const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+const modelCatalogPath = resolve(process.cwd(), "client/src/data/model-catalog.json");
+const modelCatalog = JSON.parse(await readFile(modelCatalogPath, "utf8"));
 
 // Keep this formula aligned with scoreTool in client/src/pages/Home.tsx.
 function scoreTool(tool, answers) {
@@ -18,6 +20,25 @@ function scoreTool(tool, answers) {
         : 0
       : 0;
   return matched + curiosityBonus + statusPenalty;
+}
+
+function scoreModel(model, answers) {
+  let score = 0;
+  const signals = model.fitSignals;
+  if (signals.includes(answers.hardware)) score += 5;
+  if (answers.hardware === "no-gpu" && model.localCloud === "Cloud") score += 5;
+  if (answers.hardware === "ram-only" && signals.includes("ram-only")) score += 5;
+  if (answers.privacy === "local-first" && model.localCloud.includes("Local")) score += 5;
+  if (answers.privacy === "cloud-fine" && model.localCloud.includes("Cloud")) score += 4;
+  if (answers.privacy === "hybrid") score += 2;
+  if (signals.includes(answers.task)) score += 5;
+  if (answers.censorship === "unrestricted" && (signals.includes("unrestricted") || signals.includes("edge-open-models"))) score += 7;
+  if (answers.censorship === "provider-policy" && signals.includes("provider-policy")) score += 5;
+  if (answers.censorship === "balanced" && !signals.includes("unrestricted")) score += 2;
+  if (signals.includes(answers.budget)) score += 3;
+  if (answers.setup === "deep" && (signals.includes("model-rabbit-hole") || model.isLessMainstream)) score += 4;
+  if (answers.setup === "easy" && (signals.includes("proven") || model.localCloud === "Cloud")) score += 3;
+  return score;
 }
 
 const personas = [
@@ -84,9 +105,23 @@ const personas = [
       edge: "edge-mainstream",
     },
   },
+  {
+    id: "round2-12gb-unrestricted-local-coding",
+    description: "A user with a 12GB GPU who wants unrestricted local coding",
+    round: 2,
+    harness: "local coding harness",
+    answers: {
+      hardware: "vram-12",
+      privacy: "local-first",
+      task: "code",
+      censorship: "unrestricted",
+      budget: "free",
+      setup: "deep",
+    },
+  },
 ];
 
-const results = personas.map((persona) => {
+const harnessResults = personas.filter((persona) => !persona.round).map((persona) => {
   const ranked = [...catalog.options]
     .map((tool) => ({
       name: tool.name,
@@ -104,4 +139,26 @@ const results = personas.map((persona) => {
   };
 });
 
-console.log(JSON.stringify({ catalogVersion: catalog.version, lastUpdated: catalog.lastUpdated, results }, null, 2));
+const round2Persona = personas.find((persona) => persona.round === 2);
+const modelResults = [...modelCatalog.options]
+  .map((model) => ({
+    name: model.name,
+    id: model.id,
+    localCloud: model.localCloud,
+    isLessMainstream: model.isLessMainstream,
+    score: scoreModel(model, round2Persona.answers),
+  }))
+  .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+console.log(JSON.stringify({
+  catalogVersion: catalog.version,
+  lastUpdated: catalog.lastUpdated,
+  results: harnessResults,
+  modelCatalogVersion: modelCatalog.version,
+  modelCatalogLastUpdated: modelCatalog.lastUpdated,
+  round2: {
+    id: round2Persona.id,
+    description: round2Persona.description,
+    top3: modelResults.slice(0, 3),
+  },
+}, null, 2));

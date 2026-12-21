@@ -32,9 +32,25 @@
       "type": "Hosted generalist",
       "description": "A polished home base for thinking, writing, research, and everyday agentic tasks.",
       "pattern": "home-base",
-      "patterns": ["home-base"],
-      "tags": ["Hosted", "Low setup", "Broad"],
-      "fitSignals": ["thinking", "short", "no-code", "copilot", "hosted", "home", "proven", "show-agent", "edge-mainstream"],
+      "patterns": [
+        "home-base"
+      ],
+      "tags": [
+        "Hosted",
+        "Low setup",
+        "Broad"
+      ],
+      "fitSignals": [
+        "thinking",
+        "short",
+        "no-code",
+        "copilot",
+        "hosted",
+        "home",
+        "proven",
+        "show-agent",
+        "edge-mainstream"
+      ],
       "cost": "Free tier; paid plans and usage vary",
       "localCloud": "Cloud",
       "privacyControl": "Vendor-hosted workspace; controls vary by plan and setting",
@@ -47,7 +63,27 @@
       "tradeoff": "Less control over where the full workflow runs",
       "sourceUrl": "https://chatgpt.com/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://chatgpt.com/",
+      "installMethod": "app",
+      "installPlatforms": [
+        "macOS",
+        "Windows",
+        "iOS",
+        "Android",
+        "web browser"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://chatgpt.com/download/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official download page provides desktop and mobile links; no shell command is exposed."
     },
     {
       "id": "claude-projects",
@@ -55,9 +91,24 @@
       "type": "Hosted thinking partner",
       "description": "A context-rich workspace for research, writing, and considered decisions.",
       "pattern": "home-base",
-      "patterns": ["home-base"],
-      "tags": ["Hosted", "Context", "Thoughtful"],
-      "fitSignals": ["thinking", "long", "no-code", "copilot", "hosted", "home", "curious", "show-compare"],
+      "patterns": [
+        "home-base"
+      ],
+      "tags": [
+        "Hosted",
+        "Context",
+        "Thoughtful"
+      ],
+      "fitSignals": [
+        "thinking",
+        "long",
+        "no-code",
+        "copilot",
+        "hosted",
+        "home",
+        "curious",
+        "show-compare"
+      ],
       "cost": "Free tier; paid plans vary",
       "localCloud": "Cloud",
       "privacyControl": "Vendor-hosted; project context and provider terms apply",
@@ -70,7 +121,23 @@
       "tradeoff": "Less of a visual automation canvas",
       "sourceUrl": "https://claude.ai/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://claude.ai/",
+      "installMethod": "none",
+      "installPlatforms": [
+        "web browser"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://support.anthropic.com/en/articles/9517075-what-are-projects",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Hosted workspace feature; no separate install."
     },
     {
       "id": "lm-studio",
@@ -78,9 +145,27 @@
       "type": "Desktop local-model app",
       "description": "A desktop app for downloading and running open models, with local voice, agents, and optional cloud features.",
       "pattern": "home-base",
-      "patterns": ["home-base", "local-layer"],
-      "tags": ["Desktop", "Local-first", "Open models"],
-      "fitSignals": ["thinking", "short", "no-code", "light-code", "hosted", "private", "home", "models", "model-rabbit-hole", "local-curiosity"],
+      "patterns": [
+        "home-base",
+        "local-layer"
+      ],
+      "tags": [
+        "Desktop",
+        "Local-first",
+        "Open models"
+      ],
+      "fitSignals": [
+        "thinking",
+        "short",
+        "no-code",
+        "light-code",
+        "hosted",
+        "private",
+        "home",
+        "models",
+        "model-rabbit-hole",
+        "local-curiosity"
+      ],
       "cost": "Official page does not state one complete price schedule",
       "localCloud": "Hybrid",
       "privacyControl": "Local model and voice processing by default; cloud features change the boundary",
@@ -93,7 +178,25 @@
       "tradeoff": "Hardware and model choice still matter",
       "sourceUrl": "https://lmstudio.ai/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://lmstudio.ai/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://lmstudio.ai/docs",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs direct users to OS installers; no shell command is exposed."
     },
     {
       "id": "jan",
@@ -101,9 +204,26 @@
       "type": "Open-source desktop assistant",
       "description": "A local ChatGPT alternative with assistants, MCP, downloadable models, and an OpenAI-compatible server.",
       "pattern": "home-base",
-      "patterns": ["home-base", "local-layer"],
-      "tags": ["Desktop", "Apache-2.0", "Local API"],
-      "fitSignals": ["thinking", "short", "no-code", "light-code", "private", "hybrid", "home", "models", "local-curiosity"],
+      "patterns": [
+        "home-base",
+        "local-layer"
+      ],
+      "tags": [
+        "Desktop",
+        "Apache-2.0",
+        "Local API"
+      ],
+      "fitSignals": [
+        "thinking",
+        "short",
+        "no-code",
+        "light-code",
+        "private",
+        "hybrid",
+        "home",
+        "models",
+        "local-curiosity"
+      ],
       "cost": "Apache-2.0 software; provider and hardware costs vary",
       "localCloud": "Hybrid",
       "privacyControl": "Runs locally when desired; cloud integrations are optional",
@@ -116,7 +236,25 @@
       "tradeoff": "Source builds and advanced engines are more involved",
       "sourceUrl": "https://github.com/janhq/jan",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://jan.ai/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://jan.ai/docs",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official desktop downloads and quickstart docs; no shell command is asserted."
     },
     {
       "id": "anythingllm",
@@ -124,9 +262,27 @@
       "type": "Local-first AI workspace",
       "description": "A document, RAG, agent, and workspace layer that can run locally or connect to hosted providers.",
       "pattern": "home-base",
-      "patterns": ["home-base", "workbench", "local-layer"],
-      "tags": ["RAG", "Local-first", "Workspaces"],
-      "fitSignals": ["thinking", "long", "light-code", "supervised", "private", "hybrid", "home", "workbench", "show-agent"],
+      "patterns": [
+        "home-base",
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "RAG",
+        "Local-first",
+        "Workspaces"
+      ],
+      "fitSignals": [
+        "thinking",
+        "long",
+        "light-code",
+        "supervised",
+        "private",
+        "hybrid",
+        "home",
+        "workbench",
+        "show-agent"
+      ],
       "cost": "MIT software; hosted instance, infrastructure, and providers may cost",
       "localCloud": "Hybrid",
       "privacyControl": "Local-by-default workspace; remote providers and hosted deployment move data off-device",
@@ -139,7 +295,25 @@
       "tradeoff": "RAG and provider choices add setup decisions",
       "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://anythingllm.com/",
+      "installMethod": "app",
+      "installPlatforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://docs.anythingllm.com/installation-desktop/overview",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official desktop installation is documented for Mac, Windows, and Linux."
     },
     {
       "id": "open-webui",
@@ -147,9 +321,26 @@
       "type": "Self-hosted AI interface",
       "description": "An offline-capable interface for local models, OpenAI-compatible APIs, knowledge features, and agents.",
       "pattern": "home-base",
-      "patterns": ["home-base", "local-layer"],
-      "tags": ["Self-hosted", "Offline", "Ollama"],
-      "fitSignals": ["thinking", "long", "light-code", "supervised", "private", "local", "home", "models", "show-agent"],
+      "patterns": [
+        "home-base",
+        "local-layer"
+      ],
+      "tags": [
+        "Self-hosted",
+        "Offline",
+        "Ollama"
+      ],
+      "fitSignals": [
+        "thinking",
+        "long",
+        "light-code",
+        "supervised",
+        "private",
+        "local",
+        "home",
+        "models",
+        "show-agent"
+      ],
       "cost": "Open WebUI License; hosting and model/provider costs vary",
       "localCloud": "Hybrid",
       "privacyControl": "Self-hosted and offline-capable; configured APIs create remote data paths",
@@ -162,7 +353,27 @@
       "tradeoff": "Production and multi-user setup take more care",
       "sourceUrl": "https://github.com/open-webui/open-webui",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://openwebui.com/",
+      "installMethod": "docker",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "Docker",
+        "Kubernetes"
+      ],
+      "quickstartCommand": "docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data -e WEBUI_SECRET_KEY=your-secret-key --name open-webui --restart always ghcr.io/open-webui/open-webui:main",
+      "quickstartSourceUrl": "https://docs.openwebui.com/getting-started/quick-start/",
+      "docsUrl": "https://docs.openwebui.com/getting-started/quick-start/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official Docker quickstart; replace the placeholder secret as instructed."
     },
     {
       "id": "sillytavern",
@@ -170,9 +381,27 @@
       "type": "Power-user frontend",
       "description": "A locally installed interface for roleplay, characters, lorebooks, image, TTS, and many model backends.",
       "pattern": "home-base",
-      "patterns": ["home-base", "local-layer"],
-      "tags": ["Power-user", "Roleplay", "Many backends"],
-      "fitSignals": ["thinking", "long", "light-code", "tunable", "private", "hybrid", "home", "models", "roleplay", "show-world"],
+      "patterns": [
+        "home-base",
+        "local-layer"
+      ],
+      "tags": [
+        "Power-user",
+        "Roleplay",
+        "Many backends"
+      ],
+      "fitSignals": [
+        "thinking",
+        "long",
+        "light-code",
+        "tunable",
+        "private",
+        "hybrid",
+        "home",
+        "models",
+        "roleplay",
+        "show-world"
+      ],
       "cost": "AGPL-3.0 software; connected APIs or local hardware may cost",
       "localCloud": "Hybrid",
       "privacyControl": "Local UI with user-selected local or hosted backends; project says it provides no hosted service",
@@ -185,7 +414,28 @@
       "tradeoff": "The interface rewards patience and curiosity",
       "sourceUrl": "https://github.com/SillyTavern/SillyTavern",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://sillytavern.app/",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "Android (Termux)",
+        "Docker",
+        "Node.js"
+      ],
+      "quickstartCommand": "npx sillytavern@latest",
+      "quickstartSourceUrl": "https://docs.sillytavern.app/installation/",
+      "docsUrl": "https://docs.sillytavern.app/installation/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs cover desktop, Termux, Docker, and the npm package."
     },
     {
       "id": "openclaw",
@@ -193,9 +443,29 @@
       "type": "Self-hosted personal-agent gateway",
       "description": "An always-available personal assistant that connects chat channels, memory, tools, devices, and scheduled automation.",
       "pattern": "home-base",
-      "patterns": ["home-base", "specialist-crew", "local-layer"],
-      "tags": ["Personal agent", "Multi-channel", "Always-on"],
-      "fitSignals": ["automation", "background", "code", "autonomous", "tunable", "local", "hybrid", "home", "crew", "show-agent", "agent-rabbit-hole"],
+      "patterns": [
+        "home-base",
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "Personal agent",
+        "Multi-channel",
+        "Always-on"
+      ],
+      "fitSignals": [
+        "automation",
+        "background",
+        "code",
+        "autonomous",
+        "tunable",
+        "local",
+        "hybrid",
+        "home",
+        "crew",
+        "show-agent",
+        "agent-rabbit-hole"
+      ],
       "cost": "MIT software; model, messaging, hardware, and infrastructure costs vary",
       "localCloud": "Local-first hybrid",
       "privacyControl": "State, memory, and credentials live on user hardware; configured model and chat providers still receive requests",
@@ -208,7 +478,28 @@
       "tradeoff": "Always-on systems need thoughtful access and credential boundaries",
       "sourceUrl": "https://docs.openclaw.ai/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://openclaw.ai/",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "WSL2",
+        "Node.js",
+        "Docker"
+      ],
+      "quickstartCommand": "npm install -g openclaw@latest --allow-scripts=openclaw",
+      "quickstartSourceUrl": "https://docs.openclaw.ai/install",
+      "docsUrl": "https://docs.openclaw.ai/install",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official npm install path; OS installers and containers are also documented."
     },
     {
       "id": "hermes-agent",
@@ -216,9 +507,28 @@
       "type": "Autonomous personal agent",
       "description": "A self-improving terminal and messaging agent with skills, memory, subagents, cron, and remote execution backends.",
       "pattern": "home-base",
-      "patterns": ["home-base", "specialist-crew", "local-layer"],
-      "tags": ["Memory", "Skills", "Scheduled"],
-      "fitSignals": ["automation", "background", "deep-code", "autonomous", "tunable", "local", "hybrid", "home", "crew", "agent-rabbit-hole"],
+      "patterns": [
+        "home-base",
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "Memory",
+        "Skills",
+        "Scheduled"
+      ],
+      "fitSignals": [
+        "automation",
+        "background",
+        "deep-code",
+        "autonomous",
+        "tunable",
+        "local",
+        "hybrid",
+        "home",
+        "crew",
+        "agent-rabbit-hole"
+      ],
       "cost": "MIT software; model, VPS, GPU, serverless, and messaging costs vary",
       "localCloud": "Local-first hybrid",
       "privacyControl": "Self-run with provider choice, command approval, pairing, and container isolation options",
@@ -231,7 +541,28 @@
       "tradeoff": "More operational surface area than a normal chat app",
       "sourceUrl": "https://github.com/NousResearch/hermes-agent",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://hermesagent.com/",
+      "installMethod": "app",
+      "installPlatforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "WSL2",
+        "Android",
+        "iOS"
+      ],
+      "quickstartCommand": "curl -fsSL https://hermesagent.com/install.sh | bash",
+      "quickstartSourceUrl": "https://github.com/NousResearch/hermes-agent",
+      "docsUrl": "https://hermesagent.com/docs/getting-started/installation",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official desktop/mobile apps plus an official CLI installer for Linux/macOS/WSL2."
     },
     {
       "id": "ollama",
@@ -239,9 +570,28 @@
       "type": "Local model runtime",
       "description": "A simple local runtime and API for running open models, with optional cloud models.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "home-base"],
-      "tags": ["Local API", "Easy start", "Open models"],
-      "fitSignals": ["thinking", "automation", "short", "light-code", "code", "private", "local", "home", "models", "model-rabbit-hole", "local-curiosity"],
+      "patterns": [
+        "local-layer",
+        "home-base"
+      ],
+      "tags": [
+        "Local API",
+        "Easy start",
+        "Open models"
+      ],
+      "fitSignals": [
+        "thinking",
+        "automation",
+        "short",
+        "light-code",
+        "code",
+        "private",
+        "local",
+        "home",
+        "models",
+        "model-rabbit-hole",
+        "local-curiosity"
+      ],
       "cost": "Local use is $0 on the listed individual plan; cloud is pay-per-token and paid plans vary",
       "localCloud": "Hybrid",
       "privacyControl": "Local runs are operator-controlled; cloud requests go to Ollama cloud",
@@ -254,7 +604,25 @@
       "tradeoff": "Model quality and speed depend on local hardware",
       "sourceUrl": "https://ollama.com/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://ollama.com/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "quickstartCommand": "curl -fsSL https://ollama.com/install.sh | sh",
+      "quickstartSourceUrl": "https://ollama.com/download",
+      "docsUrl": "https://docs.ollama.com/quickstart.md",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official macOS/Linux shell installer; Windows PowerShell and DMG paths are also documented."
     },
     {
       "id": "llama-cpp",
@@ -262,9 +630,27 @@
       "type": "C/C++ inference runtime",
       "description": "A high-performance inference library and OpenAI-compatible server for running models across many kinds of hardware.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["C/C++", "Fast", "Buildable"],
-      "fitSignals": ["build", "long", "code", "deep-code", "tunable", "local", "workbench", "models", "model-rabbit-hole", "terminal-rabbit-hole"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "C/C++",
+        "Fast",
+        "Buildable"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "models",
+        "model-rabbit-hole",
+        "terminal-rabbit-hole"
+      ],
       "cost": "MIT software; compute and model licenses are separate",
       "localCloud": "Local-first; cloud deployment is possible",
       "privacyControl": "Operator controls binaries, model files, server exposure, and host",
@@ -277,7 +663,28 @@
       "tradeoff": "Build flags, formats, backends, and model files are your responsibility",
       "sourceUrl": "https://github.com/ggml-org/llama.cpp",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://github.com/ggml-org/llama.cpp",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "Docker",
+        "Android",
+        "CMake/C++"
+      ],
+      "quickstartCommand": "curl -LsSf https://llama.app/install.sh | sh",
+      "quickstartSourceUrl": "https://github.com/ggml-org/llama.cpp",
+      "docsUrl": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository provides installer scripts, releases, Docker, and source builds."
     },
     {
       "id": "koboldcpp",
@@ -285,9 +692,27 @@
       "type": "Portable local model runner",
       "description": "A single-file GGUF runner with a built-in web UI, APIs, and a creative/roleplay-friendly surface.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "home-base"],
-      "tags": ["Portable", "GGUF", "Creative"],
-      "fitSignals": ["thinking", "short", "light-code", "tunable", "local", "home", "models", "roleplay", "model-rabbit-hole", "show-world"],
+      "patterns": [
+        "local-layer",
+        "home-base"
+      ],
+      "tags": [
+        "Portable",
+        "GGUF",
+        "Creative"
+      ],
+      "fitSignals": [
+        "thinking",
+        "short",
+        "light-code",
+        "tunable",
+        "local",
+        "home",
+        "models",
+        "roleplay",
+        "model-rabbit-hole",
+        "show-world"
+      ],
       "cost": "AGPL-3.0 software; external providers and cloud GPUs may cost",
       "localCloud": "Local-first hybrid",
       "privacyControl": "Local executable, model, UI, and API can stay on the machine",
@@ -300,7 +725,27 @@
       "tradeoff": "Model and hardware tuning still takes experimentation",
       "sourceUrl": "https://github.com/LostRuins/koboldcpp",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://github.com/LostRuins/koboldcpp",
+      "installMethod": "download",
+      "installPlatforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "NVIDIA CUDA",
+        "CPU"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://github.com/LostRuins/koboldcpp",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository provides platform releases and source/build instructions; no single canonical shell quickstart was asserted."
     },
     {
       "id": "textgen",
@@ -308,9 +753,27 @@
       "type": "Local desktop model UI",
       "description": "An offline desktop and web UI for local text and vision generation, tools, APIs, extensions, and LoRA training.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["Offline", "Extensions", "Training"],
-      "fitSignals": ["build", "long", "code", "deep-code", "tunable", "local", "workbench", "models", "model-rabbit-hole", "terminal-rabbit-hole"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "Offline",
+        "Extensions",
+        "Training"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "models",
+        "model-rabbit-hole",
+        "terminal-rabbit-hole"
+      ],
       "cost": "AGPL-3.0 software; hardware and model licenses are separate",
       "localCloud": "Local",
       "privacyControl": "Official README describes offline/private operation with no telemetry or external resources",
@@ -323,7 +786,28 @@
       "tradeoff": "Full setup is much more technical than the portable build",
       "sourceUrl": "https://github.com/oobabooga/text-generation-webui",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://github.com/oobabooga/text-generation-webui",
+      "installMethod": "download",
+      "installPlatforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "NVIDIA CUDA",
+        "AMD ROCm",
+        "CPU"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://github.com/oobabooga/text-generation-webui",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository provides one-click installers and platform-specific setup scripts; no single command was asserted."
     },
     {
       "id": "huggingface-hub",
@@ -331,9 +815,28 @@
       "type": "Models, datasets, and Spaces",
       "description": "A living ecosystem for discovering, downloading, comparing, hosting, and sharing models, datasets, and demos.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["Discovery", "Models", "Community"],
-      "fitSignals": ["explore", "long", "light-code", "deep-code", "tunable", "local", "hybrid", "workbench", "models", "model-rabbit-hole", "show-model"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "Discovery",
+        "Models",
+        "Community"
+      ],
+      "fitSignals": [
+        "explore",
+        "long",
+        "light-code",
+        "deep-code",
+        "tunable",
+        "local",
+        "hybrid",
+        "workbench",
+        "models",
+        "model-rabbit-hole",
+        "show-model"
+      ],
       "cost": "Public access mixes with paid storage, inference, hardware, and organization features",
       "localCloud": "Hybrid ecosystem",
       "privacyControl": "Public/private repos and downstream runtime choices vary by model, Space, and provider",
@@ -346,7 +849,26 @@
       "tradeoff": "Licenses, formats, hardware, and maturity vary by artifact",
       "sourceUrl": "https://huggingface.co/docs/hub/index",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://huggingface.co",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Python 3.10+",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "quickstartCommand": "pip install --upgrade huggingface_hub",
+      "quickstartSourceUrl": "https://huggingface.co/docs/huggingface_hub/installation",
+      "docsUrl": "https://huggingface.co/docs/huggingface_hub/installation",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs support pip on Python 3.10+ and document standalone CLI installers too."
     },
     {
       "id": "unsloth",
@@ -354,9 +876,27 @@
       "type": "Local fine-tuning toolchain",
       "description": "A desktop and code toolchain for running and fine-tuning language, diffusion, embedding, audio, and video models more efficiently.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["Fine-tuning", "GPU", "Local"],
-      "fitSignals": ["explore", "build", "long", "deep-code", "tunable", "local", "workbench", "models", "model-rabbit-hole", "terminal-rabbit-hole"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "Fine-tuning",
+        "GPU",
+        "Local"
+      ],
+      "fitSignals": [
+        "explore",
+        "build",
+        "long",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "models",
+        "model-rabbit-hole",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Apache-2.0 software; GPU rental, hardware, and connected providers may cost",
       "localCloud": "Local-first hybrid",
       "privacyControl": "Local execution, sandboxing, and operator-selected remote connections are documented",
@@ -369,7 +909,28 @@
       "tradeoff": "GPU setup and evaluation become part of the hobby",
       "sourceUrl": "https://github.com/unslothai/unsloth",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://unsloth.ai",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "WSL2",
+        "Docker",
+        "Python"
+      ],
+      "quickstartCommand": "pip install unsloth",
+      "quickstartSourceUrl": "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide",
+      "docsUrl": "https://unsloth.ai/docs/get-started/install",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs cover Desktop, Studio, Docker, and Core Python package paths."
     },
     {
       "id": "openhands",
@@ -377,9 +938,28 @@
       "type": "Coding-agent control center",
       "description": "A self-hosted control plane for coding agents, automations, and repeatable engineering workflows.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "workbench", "local-layer"],
-      "tags": ["Coding", "Self-hosted", "ACP"],
-      "fitSignals": ["build", "long", "code", "autonomous", "tunable", "local", "hybrid", "crew", "workbench", "terminal-rabbit-hole"],
+      "patterns": [
+        "specialist-crew",
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Coding",
+        "Self-hosted",
+        "ACP"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "autonomous",
+        "tunable",
+        "local",
+        "hybrid",
+        "crew",
+        "workbench",
+        "terminal-rabbit-hole"
+      ],
       "cost": "MIT software; model/provider, infrastructure, and optional Cloud/Enterprise costs vary",
       "localCloud": "Local-first hybrid",
       "privacyControl": "Self-hosted workspace, Docker/VM options, and optional hosted backends",
@@ -392,7 +972,25 @@
       "tradeoff": "Sandbox, credentials, and deployment choices need attention",
       "sourceUrl": "https://github.com/OpenHands/OpenHands",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://openhands.dev/",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "quickstartCommand": "npm install -g @openhands/agent-canvas",
+      "quickstartSourceUrl": "https://docs.openhands.dev/openhands/usage/agent-canvas/setup",
+      "docsUrl": "https://docs.openhands.dev/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs provide npm, npx, Docker, and desktop paths."
     },
     {
       "id": "agent-zero",
@@ -400,9 +998,26 @@
       "type": "General computer-use agent",
       "description": "An autonomous agent with a Linux workspace, terminal, browser, desktop apps, documents, and code tools.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "local-layer"],
-      "tags": ["Computer use", "Docker", "Autonomous"],
-      "fitSignals": ["automation", "long", "code", "autonomous", "tunable", "local", "crew", "agent-rabbit-hole", "show-agent"],
+      "patterns": [
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "Computer use",
+        "Docker",
+        "Autonomous"
+      ],
+      "fitSignals": [
+        "automation",
+        "long",
+        "code",
+        "autonomous",
+        "tunable",
+        "local",
+        "crew",
+        "agent-rabbit-hole",
+        "show-agent"
+      ],
       "cost": "MIT software; connected AI accounts, APIs, local models, and infrastructure vary",
       "localCloud": "Self-hosted",
       "privacyControl": "Docker/sandboxing, persistent workspaces, approvals, and mounts are operator choices",
@@ -415,7 +1030,25 @@
       "tradeoff": "The power makes isolation and approvals important",
       "sourceUrl": "https://github.com/agent0ai/agent-zero",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://www.agent-zero.ai/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "quickstartCommand": "curl -fsSL https://bash.agent-zero.ai | bash -s -- --quick-start --name agent-zero --port 5080",
+      "quickstartSourceUrl": "https://github.com/agent0ai/agent-zero/blob/main/docs/setup/installation.md",
+      "docsUrl": "https://github.com/agent0ai/agent-zero/tree/main/docs",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official installation docs cover Launcher downloads, A0 Install, and Docker."
     },
     {
       "id": "cline",
@@ -423,9 +1056,27 @@
       "type": "IDE and terminal coding agent",
       "description": "A coding agent that works in editors, terminals, desktop clients, SDKs, and headless automation with approval controls.",
       "pattern": "workbench",
-      "patterns": ["workbench", "specialist-crew", "local-layer"],
-      "tags": ["IDE", "Human approval", "BYO model"],
-      "fitSignals": ["build", "long", "code", "supervised", "tunable", "local", "hybrid", "workbench", "terminal-rabbit-hole"],
+      "patterns": [
+        "workbench",
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "IDE",
+        "Human approval",
+        "BYO model"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "supervised",
+        "tunable",
+        "local",
+        "hybrid",
+        "workbench",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Apache-2.0 software; provider/API or local inference costs vary",
       "localCloud": "Local client with hybrid providers",
       "privacyControl": "Plan/Act modes, human approval, checkpoints, and provider choice",
@@ -438,7 +1089,25 @@
       "tradeoff": "The best experience assumes you are comfortable with a codebase",
       "sourceUrl": "https://github.com/cline/cline",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://cline.bot/",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "quickstartCommand": "npm i -g cline",
+      "quickstartSourceUrl": "https://github.com/cline/cline",
+      "docsUrl": "https://docs.cline.bot/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository documents the npm CLI plus desktop and editor integrations."
     },
     {
       "id": "roo-code",
@@ -446,9 +1115,20 @@
       "type": "Discontinued coding-agent lineage",
       "description": "A retained record of the VS Code-style Code, Architect, Ask, and Debug agent pattern; the extension was shut down.",
       "pattern": "workbench",
-      "patterns": ["workbench"],
-      "tags": ["Discontinued", "VS Code lineage", "Historical"],
-      "fitSignals": ["build", "code", "workbench", "terminal-rabbit-hole"],
+      "patterns": [
+        "workbench"
+      ],
+      "tags": [
+        "Discontinued",
+        "VS Code lineage",
+        "Historical"
+      ],
+      "fitSignals": [
+        "build",
+        "code",
+        "workbench",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Apache-2.0 source; former product terms are not current",
       "localCloud": "Historical local extension",
       "privacyControl": "Historical configurable modes and MCP; current service availability is discontinued",
@@ -461,7 +1141,25 @@
       "tradeoff": "The official repository says the extension shut down on 15 May 2026",
       "sourceUrl": "https://github.com/RooCodeInc/Roo-Code",
       "verifiedOn": "2026-12-19",
-      "status": "discontinued"
+      "status": "discontinued",
+      "officialHomepage": "https://roocode.com",
+      "installMethod": "app",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://docs.roocode.com/getting-started/installing",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs describe VS Code Marketplace, Open VSX, and VSIX installation; catalog status remains discontinued."
     },
     {
       "id": "aider",
@@ -469,9 +1167,25 @@
       "type": "Terminal pair programmer",
       "description": "A Git-aware terminal coding assistant that can work with cloud or local models, tests, and existing codebases.",
       "pattern": "workbench",
-      "patterns": ["workbench", "local-layer"],
-      "tags": ["Terminal", "Git", "Transparent"],
-      "fitSignals": ["build", "long", "code", "supervised", "local", "hybrid", "workbench", "terminal-rabbit-hole"],
+      "patterns": [
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Terminal",
+        "Git",
+        "Transparent"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "supervised",
+        "local",
+        "hybrid",
+        "workbench",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Free client; provider/API or local inference costs vary",
       "localCloud": "Local client with hybrid models",
       "privacyControl": "Git diffs, commits, undo, and user-selected model endpoint",
@@ -484,7 +1198,25 @@
       "tradeoff": "A terminal and repository workflow is part of the experience",
       "sourceUrl": "https://aider.chat/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://aider.chat",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "quickstartCommand": "python -m pip install aider-install",
+      "quickstartSourceUrl": "https://aider.chat/docs/install.html",
+      "docsUrl": "https://aider.chat/docs/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official installation guide provides pip and OS installer paths."
     },
     {
       "id": "opencode",
@@ -492,9 +1224,27 @@
       "type": "Open coding agent",
       "description": "An open coding agent with terminal, desktop, mobile, SDK, and optional managed Console/Go services.",
       "pattern": "workbench",
-      "patterns": ["workbench", "specialist-crew", "local-layer"],
-      "tags": ["MIT", "Terminal", "Multi-surface"],
-      "fitSignals": ["build", "long", "code", "autonomous", "tunable", "local", "hybrid", "workbench", "terminal-rabbit-hole"],
+      "patterns": [
+        "workbench",
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "MIT",
+        "Terminal",
+        "Multi-surface"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "autonomous",
+        "tunable",
+        "local",
+        "hybrid",
+        "workbench",
+        "terminal-rabbit-hole"
+      ],
       "cost": "MIT software; optional Console/Go plans and provider usage vary",
       "localCloud": "Self-run client with optional managed services",
       "privacyControl": "Provider choice, read-only plan agent, permission prompts, and local client surfaces",
@@ -507,7 +1257,25 @@
       "tradeoff": "The product is evolving quickly and has multiple service layers",
       "sourceUrl": "https://github.com/anomalyco/opencode",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://opencode.ai",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "quickstartCommand": "npm install -g @opencode/cli",
+      "quickstartSourceUrl": "https://opencode.ai/docs",
+      "docsUrl": "https://opencode.ai/docs",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs list npm and native binary paths."
     },
     {
       "id": "zed-acp",
@@ -515,9 +1283,27 @@
       "type": "Editor/agent interoperability layer",
       "description": "An open protocol and editor path for connecting ACP-speaking agents to Zed and other compatible editors.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "workbench", "local-layer"],
-      "tags": ["ACP", "Interoperability", "Editor"],
-      "fitSignals": ["build", "long", "code", "tunable", "local", "hybrid", "crew", "workbench", "terminal-rabbit-hole"],
+      "patterns": [
+        "specialist-crew",
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "ACP",
+        "Interoperability",
+        "Editor"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "code",
+        "tunable",
+        "local",
+        "hybrid",
+        "crew",
+        "workbench",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Apache-licensed protocol; editor, agent, model, and provider costs vary",
       "localCloud": "Local subprocess or remote agent protocol",
       "privacyControl": "Zed says ACP agents do not send code to Zed servers; each agent/provider still has its own policy",
@@ -530,7 +1316,21 @@
       "tradeoff": "Remote support and ecosystem conventions are still developing",
       "sourceUrl": "https://zed.dev/acp",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://agentclientprotocol.com/",
+      "installMethod": "none",
+      "installPlatforms": [],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://agentclientprotocol.com/get-started/introduction",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "ACP is a protocol rather than an end-user package; no install command."
     },
     {
       "id": "n8n",
@@ -538,9 +1338,25 @@
       "type": "Visual automation platform",
       "description": "A node-based workflow builder for integrations, triggers, APIs, agents, and recurring automation.",
       "pattern": "workbench",
-      "patterns": ["workbench", "specialist-crew"],
-      "tags": ["Visual", "Automation", "Self-hostable"],
-      "fitSignals": ["automation", "long", "light-code", "supervised", "hybrid", "api", "workbench", "show-workflow"],
+      "patterns": [
+        "workbench",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Visual",
+        "Automation",
+        "Self-hostable"
+      ],
+      "fitSignals": [
+        "automation",
+        "long",
+        "light-code",
+        "supervised",
+        "hybrid",
+        "api",
+        "workbench",
+        "show-workflow"
+      ],
       "cost": "Free self-hosted Community edition; Cloud and paid self-hosted plans vary",
       "localCloud": "Cloud or self-hosted",
       "privacyControl": "Self-hosting gives deployment/configuration control; Cloud handles operations",
@@ -553,7 +1369,25 @@
       "tradeoff": "Credentials, retries, and workflow maintenance become real work",
       "sourceUrl": "https://docs.n8n.io/choose-how-to-use-n8n/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://n8n.io/",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "quickstartCommand": "npx n8n",
+      "quickstartSourceUrl": "https://docs.n8n.io/hosting/installation/npm/",
+      "docsUrl": "https://docs.n8n.io/try-it-out/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official npm docs provide npx n8n and specify supported Node versions."
     },
     {
       "id": "flowise",
@@ -561,9 +1395,25 @@
       "type": "Visual LLM and agent builder",
       "description": "A visual development platform for building LLM workflows, agents, retrieval, and connected apps.",
       "pattern": "workbench",
-      "patterns": ["workbench", "specialist-crew"],
-      "tags": ["Visual", "LLM apps", "Self-hostable"],
-      "fitSignals": ["automation", "long", "light-code", "supervised", "hybrid", "api", "workbench", "show-workflow"],
+      "patterns": [
+        "workbench",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Visual",
+        "LLM apps",
+        "Self-hostable"
+      ],
+      "fitSignals": [
+        "automation",
+        "long",
+        "light-code",
+        "supervised",
+        "hybrid",
+        "api",
+        "workbench",
+        "show-workflow"
+      ],
       "cost": "Open-source self-hosting plus infrastructure; Cloud subscription plans vary",
       "localCloud": "Self-hosted or Cloud",
       "privacyControl": "Self-hosting keeps the instance and data under the operator’s control",
@@ -576,7 +1426,25 @@
       "tradeoff": "Self-hosted maintenance and provider setup add complexity",
       "sourceUrl": "https://github.com/FlowiseAI/Flowise",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://flowiseai.com/",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "quickstartCommand": "npm install -g flowise",
+      "quickstartSourceUrl": "https://github.com/FlowiseAI/Flowise#quick-start",
+      "docsUrl": "https://github.com/FlowiseAI/Flowise",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository Quick Start requires Node.js >=20 and provides the npm command."
     },
     {
       "id": "dify",
@@ -584,9 +1452,26 @@
       "type": "AI application platform",
       "description": "A visual platform for building, publishing, and operating chatflows, workflows, agents, knowledge bases, and APIs.",
       "pattern": "workbench",
-      "patterns": ["workbench", "specialist-crew"],
-      "tags": ["Apps", "RAG", "Visual"],
-      "fitSignals": ["automation", "long", "light-code", "supervised", "hybrid", "api", "workbench", "show-workflow", "platform"],
+      "patterns": [
+        "workbench",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Apps",
+        "RAG",
+        "Visual"
+      ],
+      "fitSignals": [
+        "automation",
+        "long",
+        "light-code",
+        "supervised",
+        "hybrid",
+        "api",
+        "workbench",
+        "show-workflow",
+        "platform"
+      ],
       "cost": "Cloud free tier and paid workspaces; self-hosting adds infrastructure and provider costs",
       "localCloud": "Cloud or Docker self-hosted",
       "privacyControl": "Self-hosting controls platform location; provider and storage choices still matter",
@@ -599,7 +1484,25 @@
       "tradeoff": "The platform has more services and configuration than a simple chat app",
       "sourceUrl": "https://docs.dify.ai/en/self-host/deploy/overview",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://dify.ai/",
+      "installMethod": "docker",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows with WSL 2"
+      ],
+      "quickstartCommand": "docker compose up -d",
+      "quickstartSourceUrl": "https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose",
+      "docsUrl": "https://docs.dify.ai/en/quick-start",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official Docker Compose path; cloud use requires no local install."
     },
     {
       "id": "litellm",
@@ -607,9 +1510,28 @@
       "type": "Model gateway and proxy",
       "description": "A unified OpenAI-compatible endpoint for routing, budgets, guardrails, logging, and spend across many providers.",
       "pattern": "workbench",
-      "patterns": ["workbench", "specialist-crew", "local-layer"],
-      "tags": ["Gateway", "Routing", "Governance"],
-      "fitSignals": ["automation", "long", "code", "tunable", "private", "hybrid", "api", "workbench", "platform", "terminal-rabbit-hole"],
+      "patterns": [
+        "workbench",
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "Gateway",
+        "Routing",
+        "Governance"
+      ],
+      "fitSignals": [
+        "automation",
+        "long",
+        "code",
+        "tunable",
+        "private",
+        "hybrid",
+        "api",
+        "workbench",
+        "platform",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Self-hosted gateway is open source; Enterprise is sales-led; provider costs are separate",
       "localCloud": "Self-hosted or customer VPC",
       "privacyControl": "Gateway and Enterprise data plane can remain in the customer environment",
@@ -622,7 +1544,25 @@
       "tradeoff": "Production use requires real deployment and operations work",
       "sourceUrl": "https://docs.litellm.ai/docs/simple_proxy",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://litellm.ai/",
+      "installMethod": "docker",
+      "installPlatforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "quickstartCommand": "curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/quickstart.sh | sh",
+      "quickstartSourceUrl": "https://docs.litellm.ai/docs/proxy/docker_quick_start",
+      "docsUrl": "https://docs.litellm.ai/docs/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official gateway quickstart provides the cited script and Docker Compose paths."
     },
     {
       "id": "crewai",
@@ -630,9 +1570,27 @@
       "type": "Python multi-agent framework",
       "description": "A code-first framework for defining agents, crews, Flows, and production multi-agent processes.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "workbench", "local-layer"],
-      "tags": ["Python", "Multi-agent", "Flows"],
-      "fitSignals": ["build", "long", "deep-code", "tunable", "local", "api", "crew", "platform", "terminal-rabbit-hole"],
+      "patterns": [
+        "specialist-crew",
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Python",
+        "Multi-agent",
+        "Flows"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "deep-code",
+        "tunable",
+        "local",
+        "api",
+        "crew",
+        "platform",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Open-source framework; AMP and Factory offerings are sales-led; provider/infrastructure costs vary",
       "localCloud": "Local, self-hosted Factory, or hosted AMP",
       "privacyControl": "Local/Factory deployment keeps infrastructure under user control; AMP manages operations",
@@ -645,7 +1603,25 @@
       "tradeoff": "You own more of the architecture and runtime",
       "sourceUrl": "https://docs.crewai.com/v1.15.50/en/installation",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://crewai.com/",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "quickstartCommand": "uv tool install crewai",
+      "quickstartSourceUrl": "https://docs.crewai.com/en/installation",
+      "docsUrl": "https://docs.crewai.com/en/quickstart",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official docs provide uv installation; catalog method remains pip-compatible package install."
     },
     {
       "id": "ag2",
@@ -653,9 +1629,26 @@
       "type": "Multi-agent framework",
       "description": "An active open-source Python framework for building agents and multi-agent cooperation.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "local-layer"],
-      "tags": ["Python", "Multi-agent", "Open source"],
-      "fitSignals": ["build", "long", "deep-code", "tunable", "local", "api", "crew", "platform", "terminal-rabbit-hole"],
+      "patterns": [
+        "specialist-crew",
+        "local-layer"
+      ],
+      "tags": [
+        "Python",
+        "Multi-agent",
+        "Open source"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "deep-code",
+        "tunable",
+        "local",
+        "api",
+        "crew",
+        "platform",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Apache-2.0 software; model/API and infrastructure costs vary",
       "localCloud": "Self-hosted",
       "privacyControl": "Developer-run Python package and provider configuration",
@@ -668,7 +1661,21 @@
       "tradeoff": "AG2 v1 and classic AutoGen are different compatibility paths",
       "sourceUrl": "https://github.com/ag2ai/ag2",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://www.ag2.ai/",
+      "installMethod": "pip",
+      "installPlatforms": [],
+      "quickstartCommand": "pip install ag2",
+      "quickstartSourceUrl": "https://www.ag2.ai/",
+      "docsUrl": "https://docs.ag2.ai/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official homepage visibly provides pip install ag2; no OS list was stated."
     },
     {
       "id": "microsoft-autogen",
@@ -676,9 +1683,22 @@
       "type": "Archived multi-agent framework",
       "description": "The archived Microsoft AutoGen project, retained for existing systems and historical context alongside current AG2.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew"],
-      "tags": ["Archived", "Python", "Lineage"],
-      "fitSignals": ["build", "long", "deep-code", "local", "crew", "terminal-rabbit-hole"],
+      "patterns": [
+        "specialist-crew"
+      ],
+      "tags": [
+        "Archived",
+        "Python",
+        "Lineage"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "deep-code",
+        "local",
+        "crew",
+        "terminal-rabbit-hole"
+      ],
       "cost": "Open-source package; no current hosted pricing verified",
       "localCloud": "Self-hosted historical project",
       "privacyControl": "Developer-run, but the project is archived and no longer receives fixes",
@@ -691,7 +1711,21 @@
       "tradeoff": "Microsoft’s repository says it is archived and unsupported",
       "sourceUrl": "https://github.com/microsoft/autogen",
       "verifiedOn": "2026-12-19",
-      "status": "archived"
+      "status": "archived",
+      "officialHomepage": "https://github.com/microsoft/autogen",
+      "installMethod": "none",
+      "installPlatforms": [],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://microsoft.github.io/autogen/",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository is archived and directs new users to Microsoft Agent Framework."
     },
     {
       "id": "langgraph",
@@ -699,9 +1733,28 @@
       "type": "Durable agent runtime",
       "description": "A low-level framework for stateful, durable, interruptible, and human-in-the-loop agent workflows.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "workbench", "local-layer"],
-      "tags": ["Stateful", "Durable", "Code-first"],
-      "fitSignals": ["build", "long", "deep-code", "tunable", "private", "hybrid", "crew", "workbench", "platform", "terminal-rabbit-hole"],
+      "patterns": [
+        "specialist-crew",
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Stateful",
+        "Durable",
+        "Code-first"
+      ],
+      "fitSignals": [
+        "build",
+        "long",
+        "deep-code",
+        "tunable",
+        "private",
+        "hybrid",
+        "crew",
+        "workbench",
+        "platform",
+        "terminal-rabbit-hole"
+      ],
       "cost": "MIT library is free; LangSmith hosted plans and provider costs vary",
       "localCloud": "Library, self-hosted, Hybrid, or Cloud",
       "privacyControl": "Library/self-hosted modes provide control; Hybrid keeps data plane in the user VPC",
@@ -714,7 +1767,21 @@
       "tradeoff": "More architecture is yours to design and maintain",
       "sourceUrl": "https://www.langchain.com/langgraph",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://www.langchain.com/langgraph",
+      "installMethod": "pip",
+      "installPlatforms": [],
+      "quickstartCommand": "pip install -U langgraph",
+      "quickstartSourceUrl": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "docsUrl": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official LangChain docs provide the pip command; no OS list was stated."
     },
     {
       "id": "comfyui",
@@ -722,9 +1789,27 @@
       "type": "Node-based creative workflow engine",
       "description": "A graph-based local engine and UI for reproducible image, video, audio, 3D, and text-generation workflows.",
       "pattern": "workbench",
-      "patterns": ["workbench", "local-layer"],
-      "tags": ["Nodes", "Image", "Video"],
-      "fitSignals": ["explore", "long", "light-code", "deep-code", "tunable", "local", "workbench", "media", "make-media", "show-media"],
+      "patterns": [
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Nodes",
+        "Image",
+        "Video"
+      ],
+      "fitSignals": [
+        "explore",
+        "long",
+        "light-code",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "media",
+        "make-media",
+        "show-media"
+      ],
       "cost": "GPL-3.0 software; local compute and models are user costs; optional cloud/API nodes may cost",
       "localCloud": "Local-first with optional cloud/API nodes",
       "privacyControl": "Offline operation, explicit workflows, model paths, seeds, and parameters",
@@ -737,7 +1822,30 @@
       "tradeoff": "Custom nodes, models, and GPU setup can become a hobby of their own",
       "sourceUrl": "https://github.com/Comfy-Org/ComfyUI",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://www.comfy.org",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Python/Conda",
+        "NVIDIA CUDA",
+        "AMD ROCm",
+        "Apple Silicon",
+        "Intel XPU"
+      ],
+      "quickstartCommand": "python main.py",
+      "quickstartSourceUrl": "https://docs.comfy.org/installation/manual_install",
+      "docsUrl": "https://docs.comfy.org/installation/manual_install",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official manual install requires repository setup and pip dependencies before the start command."
     },
     {
       "id": "stable-diffusion-webui-forge",
@@ -745,9 +1853,26 @@
       "type": "Local image-generation UI",
       "description": "A Stable Diffusion WebUI fork focused on resource management, speed, extensions, and experimental features.",
       "pattern": "workbench",
-      "patterns": ["workbench", "local-layer"],
-      "tags": ["Image", "Local", "Extensions"],
-      "fitSignals": ["explore", "short", "light-code", "tunable", "local", "workbench", "media", "make-media", "show-media"],
+      "patterns": [
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Image",
+        "Local",
+        "Extensions"
+      ],
+      "fitSignals": [
+        "explore",
+        "short",
+        "light-code",
+        "tunable",
+        "local",
+        "workbench",
+        "media",
+        "make-media",
+        "show-media"
+      ],
       "cost": "AGPL-3.0 software; GPU, checkpoints, and extensions may cost",
       "localCloud": "Local-first",
       "privacyControl": "Local model files, extensions, and API endpoints are operator-controlled",
@@ -760,7 +1885,27 @@
       "tradeoff": "CUDA, checkpoints, and compatibility management take time",
       "sourceUrl": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+      "installMethod": "download",
+      "installPlatforms": [
+        "Windows",
+        "NVIDIA CUDA 12.1",
+        "NVIDIA CUDA 12.4",
+        "Python bundled in one-click package",
+        "Git bundled in one-click package"
+      ],
+      "quickstartCommand": "run.bat",
+      "quickstartSourceUrl": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+      "docsUrl": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository recommends unpacking the Windows one-click archive, then update.bat and run.bat."
     },
     {
       "id": "wan21",
@@ -768,9 +1913,26 @@
       "type": "Open video model family",
       "description": "Open text-to-video, image-to-video, editing, text-to-image, and video-to-audio models with local inference code.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["Video", "Open weights", "GPU"],
-      "fitSignals": ["explore", "long", "deep-code", "tunable", "local", "workbench", "media", "make-media", "show-media"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "Video",
+        "Open weights",
+        "GPU"
+      ],
+      "fitSignals": [
+        "explore",
+        "long",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "media",
+        "make-media",
+        "show-media"
+      ],
       "cost": "Apache-2.0 repo/model; local or rented GPU and checkpoint storage are the practical costs",
       "localCloud": "Local inference; cloud GPU is optional",
       "privacyControl": "Local weights and inference provide strong data and parameter control",
@@ -783,7 +1945,27 @@
       "tradeoff": "Large checkpoints and GPU memory are part of the experience",
       "sourceUrl": "https://github.com/Wan-Video/Wan2.1",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://wan.video",
+      "installMethod": "download",
+      "installPlatforms": [
+        "Linux",
+        "Python",
+        "PyTorch 2.4+",
+        "NVIDIA GPU/CUDA",
+        "Consumer GPU for T2V-1.3B"
+      ],
+      "quickstartCommand": "pip install -r requirements.txt",
+      "quickstartSourceUrl": "https://github.com/Wan-Video/Wan2.1",
+      "docsUrl": "https://github.com/Wan-Video/Wan2.1",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository documents pip dependencies and Hugging Face/ModelScope checkpoint downloads."
     },
     {
       "id": "wan22",
@@ -791,9 +1973,26 @@
       "type": "Open video model family",
       "description": "A newer Wan line with MoE, 720p text/image-to-video, speech-to-video, and animation variants.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["Video", "MoE", "720p"],
-      "fitSignals": ["explore", "long", "deep-code", "tunable", "local", "workbench", "media", "make-media", "show-media"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "Video",
+        "MoE",
+        "720p"
+      ],
+      "fitSignals": [
+        "explore",
+        "long",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "media",
+        "make-media",
+        "show-media"
+      ],
       "cost": "Apache-2.0 repo/model; GPU and checkpoint costs vary",
       "localCloud": "Local inference; cloud GPU is optional",
       "privacyControl": "Local weights and inference keep media and settings under operator control",
@@ -806,7 +2005,27 @@
       "tradeoff": "Hardware, dependencies, and model downloads are substantial",
       "sourceUrl": "https://github.com/Wan-Video/Wan2.2",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://wan.video",
+      "installMethod": "download",
+      "installPlatforms": [
+        "Linux",
+        "Python",
+        "PyTorch 2.4+",
+        "NVIDIA GPU/CUDA",
+        "Consumer NVIDIA GPU for TI2V-5B"
+      ],
+      "quickstartCommand": "pip install -r requirements.txt",
+      "quickstartSourceUrl": "https://github.com/Wan-Video/Wan2.2",
+      "docsUrl": "https://github.com/Wan-Video/Wan2.2",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository documents pip dependencies and Hugging Face/ModelScope checkpoint downloads."
     },
     {
       "id": "openfilm",
@@ -814,9 +2033,27 @@
       "type": "Open-source AI video agent/editor",
       "description": "A local-first editor that turns clips and natural-language edit requests into editable, versionable video projects.",
       "pattern": "workbench",
-      "patterns": ["workbench", "local-layer"],
-      "tags": ["Video editing", "Local", "Agentic"],
-      "fitSignals": ["explore", "automation", "short", "light-code", "supervised", "local", "workbench", "media", "make-media", "show-media"],
+      "patterns": [
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Video editing",
+        "Local",
+        "Agentic"
+      ],
+      "fitSignals": [
+        "explore",
+        "automation",
+        "short",
+        "light-code",
+        "supervised",
+        "local",
+        "workbench",
+        "media",
+        "make-media",
+        "show-media"
+      ],
       "cost": "MIT software; optional connected cloud models/media and agent services may cost",
       "localCloud": "Local editing/export with optional connected services",
       "privacyControl": "Local projects, timelines, and exports are readable and versionable",
@@ -829,7 +2066,27 @@
       "tradeoff": "Connected agent and media services add their own trust and cost choices",
       "sourceUrl": "https://github.com/openfilm/openfilm",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://openfilm.dev",
+      "installMethod": "npm",
+      "installPlatforms": [
+        "Node.js 22.2+",
+        "macOS",
+        "Windows",
+        "Linux with Node.js and ffmpeg",
+        "Coding-agent runtimes"
+      ],
+      "quickstartCommand": "npx skills add openfilm/openfilm",
+      "quickstartSourceUrl": "https://github.com/openfilm/openfilm",
+      "docsUrl": "https://github.com/openfilm/openfilm",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository provides desktop downloads and the npx agent-skill quickstart."
     },
     {
       "id": "open-sora",
@@ -837,9 +2094,26 @@
       "type": "Open video research project",
       "description": "An open video-generation initiative spanning model code, training, preprocessing, inference, and editing pipelines.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "specialist-crew"],
-      "tags": ["Research", "Video", "Open source"],
-      "fitSignals": ["explore", "build", "deep-code", "tunable", "local", "crew", "media", "make-media", "model-rabbit-hole"],
+      "patterns": [
+        "local-layer",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Research",
+        "Video",
+        "Open source"
+      ],
+      "fitSignals": [
+        "explore",
+        "build",
+        "deep-code",
+        "tunable",
+        "local",
+        "crew",
+        "media",
+        "make-media",
+        "model-rabbit-hole"
+      ],
       "cost": "Apache-2.0 repository; GPU, CUDA, and checkpoint costs are substantial",
       "localCloud": "Local/research inference; cloud GPU is often practical",
       "privacyControl": "Open code and local checkpoints provide control under the operator’s setup",
@@ -852,7 +2126,28 @@
       "tradeoff": "It is a research stack, not a low-friction creator app",
       "sourceUrl": "https://github.com/hpcaitech/Open-Sora",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://github.com/hpcaitech/Open-Sora",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Linux",
+        "Python 3.10",
+        "Conda",
+        "PyTorch 2.4+",
+        "CUDA 12.1 example",
+        "Multi-GPU torchrun"
+      ],
+      "quickstartCommand": "pip install -v .",
+      "quickstartSourceUrl": "https://github.com/hpcaitech/Open-Sora",
+      "docsUrl": "https://github.com/hpcaitech/Open-Sora",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official repository quickstart uses a Python 3.10 Conda environment and pip install."
     },
     {
       "id": "hunyuan-video",
@@ -860,9 +2155,26 @@
       "type": "Open video model project",
       "description": "An open video foundation model with local inference, ComfyUI, Diffusers, and later model variants.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "workbench"],
-      "tags": ["Video", "Research", "High GPU"],
-      "fitSignals": ["explore", "build", "deep-code", "tunable", "local", "workbench", "media", "make-media", "model-rabbit-hole"],
+      "patterns": [
+        "local-layer",
+        "workbench"
+      ],
+      "tags": [
+        "Video",
+        "Research",
+        "High GPU"
+      ],
+      "fitSignals": [
+        "explore",
+        "build",
+        "deep-code",
+        "tunable",
+        "local",
+        "workbench",
+        "media",
+        "make-media",
+        "model-rabbit-hole"
+      ],
       "cost": "Model-specific license; high-memory GPU or rented compute is the main cost",
       "localCloud": "Local NVIDIA inference; third-party cloud options exist",
       "privacyControl": "Local weights and inference provide high control when hardware is available",
@@ -875,7 +2187,26 @@
       "tradeoff": "Original documented runs require substantial GPU memory",
       "sourceUrl": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://aivideo.hunyuan.tencent.com",
+      "installMethod": "pip",
+      "installPlatforms": [
+        "Linux",
+        "Python/Conda",
+        "NVIDIA GPU/CUDA 11.8 or 12.6",
+        "PyTorch"
+      ],
+      "quickstartCommand": "pip install -r requirements.txt",
+      "quickstartSourceUrl": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "docsUrl": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official Tencent repository documents Linux/CUDA installation and weights."
     },
     {
       "id": "abliteration",
@@ -883,9 +2214,26 @@
       "type": "Model-behavior editing technique",
       "description": "A technique for reducing refusal behavior in some open-weight language models by editing or suppressing refusal-related directions.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "specialist-crew"],
-      "tags": ["Research", "Behavior editing", "Open models"],
-      "fitSignals": ["explore", "build", "deep-code", "tunable", "local", "crew", "models", "model-rabbit-hole", "edge-open-models"],
+      "patterns": [
+        "local-layer",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Research",
+        "Behavior editing",
+        "Open models"
+      ],
+      "fitSignals": [
+        "explore",
+        "build",
+        "deep-code",
+        "tunable",
+        "local",
+        "crew",
+        "models",
+        "model-rabbit-hole",
+        "edge-open-models"
+      ],
       "cost": "Technique is free to study; local compute, storage, and evaluation cost",
       "localCloud": "Usually local/offline; hosted services also exist",
       "privacyControl": "Local weight edits provide high operator control and high evaluation responsibility",
@@ -898,7 +2246,24 @@
       "tradeoff": "Every result needs model-specific evaluation and provenance",
       "sourceUrl": "https://docs.abliteration.ai/what-is-abliteration",
       "verifiedOn": "2026-12-19",
-      "status": "active-technique"
+      "status": "active-technique",
+      "officialHomepage": "https://docs.abliteration.ai/what-is-abliteration",
+      "installMethod": "none",
+      "installPlatforms": [
+        "OpenAI-compatible HTTP API",
+        "Anthropic-compatible HTTP API"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://docs.abliteration.ai/what-is-abliteration",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "A behavior-editing technique and hosted model/API documentation, not a standalone package."
     },
     {
       "id": "heretic",
@@ -906,9 +2271,24 @@
       "type": "Local refusal-suppression tool",
       "description": "A configurable, training-free local model-modification tool that includes directional ablation and refusal suppression.",
       "pattern": "local-layer",
-      "patterns": ["local-layer"],
-      "tags": ["Local", "Behavior editing", "Archived"],
-      "fitSignals": ["explore", "build", "deep-code", "tunable", "local", "models", "model-rabbit-hole", "edge-open-models"],
+      "patterns": [
+        "local-layer"
+      ],
+      "tags": [
+        "Local",
+        "Behavior editing",
+        "Archived"
+      ],
+      "fitSignals": [
+        "explore",
+        "build",
+        "deep-code",
+        "tunable",
+        "local",
+        "models",
+        "model-rabbit-hole",
+        "edge-open-models"
+      ],
       "cost": "AGPL-3.0 software; local GPU time and storage cost",
       "localCloud": "Local",
       "privacyControl": "Operator runs and configures the transformation locally; repository is archived",
@@ -921,7 +2301,24 @@
       "tradeoff": "Archived repository and model-specific tradeoffs",
       "sourceUrl": "https://github.com/p-e-w/heretic",
       "verifiedOn": "2026-12-19",
-      "status": "archived"
+      "status": "archived",
+      "officialHomepage": "https://github.com/p-e-w/heretic",
+      "installMethod": "none",
+      "installPlatforms": [
+        "Python 3.10+",
+        "PyTorch 2.6+"
+      ],
+      "quickstartCommand": "pip install -U heretic\nheretic Qwen/Qwen3-4B-Instruct-2507",
+      "quickstartSourceUrl": "https://github.com/p-e-w/heretic/blob/master/README.md",
+      "docsUrl": "https://github.com/p-e-w/heretic/blob/master/README.md",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official README provides the commands, but the repository is archived; install method remains none for new users."
     },
     {
       "id": "abliteration-ai",
@@ -929,9 +2326,27 @@
       "type": "Hosted lower-refusal model service",
       "description": "A hosted API and model service positioned around lower-refusal models, compatible with common API shapes and configurable policy controls.",
       "pattern": "specialist-crew",
-      "patterns": ["specialist-crew", "workbench"],
-      "tags": ["Hosted", "Lower refusal", "Policy gateway"],
-      "fitSignals": ["explore", "automation", "short", "light-code", "tunable", "hosted", "api", "crew", "edge-open-models", "show-agent"],
+      "patterns": [
+        "specialist-crew",
+        "workbench"
+      ],
+      "tags": [
+        "Hosted",
+        "Lower refusal",
+        "Policy gateway"
+      ],
+      "fitSignals": [
+        "explore",
+        "automation",
+        "short",
+        "light-code",
+        "tunable",
+        "hosted",
+        "api",
+        "crew",
+        "edge-open-models",
+        "show-agent"
+      ],
       "cost": "Free account/intro credit; prepaid and paid plans from $20/month listed on official pricing",
       "localCloud": "Cloud; enterprise hosting options are separate",
       "privacyControl": "Vendor claims no prompt/response training retention; Policy Gateway adds configurable governance",
@@ -944,7 +2359,25 @@
       "tradeoff": "Cloud trust, vendor terms, and per-token pricing remain part of the choice",
       "sourceUrl": "https://abliteration.ai/",
       "verifiedOn": "2026-12-19",
-      "status": "active"
+      "status": "active",
+      "officialHomepage": "https://abliteration.ai/",
+      "installMethod": "app",
+      "installPlatforms": [
+        "Web browser",
+        "OpenAI-compatible HTTP API",
+        "Anthropic-compatible HTTP API"
+      ],
+      "quickstartCommand": "from openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.abliteration.ai/v1\",\n    api_key=os.environ[\"ABLIT_KEY\"],\n)",
+      "quickstartSourceUrl": "https://docs.abliteration.ai/api/openai-compatibility",
+      "docsUrl": "https://docs.abliteration.ai/api/openai-compatibility",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "Official hosted web/API service; the documented Python client requires an API key."
     },
     {
       "id": "awesome-refusal-suppression",
@@ -952,9 +2385,25 @@
       "type": "Community resource index",
       "description": "A curated index of papers, benchmarks, tools, model artifacts, leaderboards, and organizations around refusal suppression.",
       "pattern": "local-layer",
-      "patterns": ["local-layer", "specialist-crew"],
-      "tags": ["Research", "Discovery", "Community"],
-      "fitSignals": ["explore", "deep-code", "tunable", "local", "crew", "models", "model-rabbit-hole", "edge-open-models"],
+      "patterns": [
+        "local-layer",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Research",
+        "Discovery",
+        "Community"
+      ],
+      "fitSignals": [
+        "explore",
+        "deep-code",
+        "tunable",
+        "local",
+        "crew",
+        "models",
+        "model-rabbit-hole",
+        "edge-open-models"
+      ],
       "cost": "Free index; linked resources have their own licenses, compute, and API costs",
       "localCloud": "Mixed ecosystem",
       "privacyControl": "Varies by linked artifact; provenance is per paper, tool, model, or service",
@@ -967,7 +2416,21 @@
       "tradeoff": "Each linked project needs its own status, license, and behavior check",
       "sourceUrl": "https://github.com/ant-research/Awesome-Refusal-Suppression",
       "verifiedOn": "2026-12-19",
-      "status": "community-index"
+      "status": "community-index",
+      "officialHomepage": "https://github.com/ant-research/Awesome-Refusal-Suppression",
+      "installMethod": "none",
+      "installPlatforms": [],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": null,
+      "docsUrl": "https://github.com/ant-research/Awesome-Refusal-Suppression",
+      "verifiedOnByField": {
+        "officialHomepage": "2026-12-20",
+        "installMethod": "2026-12-20",
+        "installPlatforms": "2026-12-20",
+        "quickstartCommand": "2026-12-20",
+        "docsUrl": "2026-12-20"
+      },
+      "setupSourceNote": "A curated research index, not an installable app or package."
     }
   ]
 }
