@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://agentatlas-h8elob3c.manus.space/sitemap.xml
