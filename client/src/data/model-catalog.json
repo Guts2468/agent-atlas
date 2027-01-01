@@ -1,14 +1,14 @@
 {
-  "version": "2026.12.20",
-  "lastUpdated": "2026-12-20",
-  "lastUpdatedLabel": "20 Dec 2026",
-  "sourcePolicy": "Official model cards, official provider documentation, official repositories, and first-party API documentation checked on 2026-12-20. Hardware tiers are practical estimates, not guarantees; quantization, context length, runtime, and task shape change actual requirements.",
+  "version": "2027.01.01",
+  "lastUpdated": "2027-01-01",
+  "lastUpdatedLabel": "1 Jan 2027",
+  "sourcePolicy": "Official model cards, official provider documentation, official repositories, and first-party API documentation checked on 2027-01-01. Hardware tiers are practical estimates, not guarantees; quantization, context length, runtime, and task shape change actual requirements.",
   "options": [
     {
       "id": "qwen3-8b-gguf",
       "name": "Qwen3 8B (GGUF)",
       "type": "Local generalist",
-      "description": "A compact Qwen3 instruct model for local chat, reasoning, and tool-aware experiments.",
+      "description": "An 8.2B Qwen3 instruct model with thinking and non-thinking modes for local chat, coding, tool use, and multilingual experiments.",
       "fitSignals": [
         "chat",
         "code",
@@ -33,17 +33,17 @@
         "vram-8"
       ],
       "hardwareRequirement": {
-        "vramTier": "8–12 GB",
+        "vramTier": "8–12 GB quantized",
         "ram": "16 GB minimum; 32 GB preferred",
-        "notes": "Use a quantized GGUF build for smaller GPUs or RAM-only inference."
+        "notes": "The official card documents 32,768 native context, 131,072 with YaRN, and local runtimes including Ollama, LM Studio, MLX, llama.cpp, vLLM, and SGLang."
       },
       "localCloud": "Local",
       "censorshipPosture": "Model-dependent / open-weight",
-      "censorshipNote": "Behavior varies by checkpoint and quantization; the model card documents capabilities, not a universal refusal guarantee.",
+      "censorshipNote": "The official card documents capabilities and usage; downstream checkpoints and prompting affect behavior.",
       "license": "Apache-2.0",
       "cost": "Free weights; local hardware/runtime cost applies",
       "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
-      "verifiedOn": "2026-12-20",
+      "verifiedOn": "2027-01-01",
       "tags": [
         "GGUF",
         "8B",
@@ -56,7 +56,7 @@
       "id": "llama-31-8b-gguf",
       "name": "Llama 3.1 8B Instruct (GGUF)",
       "type": "Local generalist",
-      "description": "A widely supported 8B instruct model with a large local-runtime ecosystem.",
+      "description": "The 8B member of Meta's Llama 3.1 family, with a broad local-runtime ecosystem for text and code.",
       "fitSignals": [
         "chat",
         "code",
@@ -80,17 +80,17 @@
         "m-task-code"
       ],
       "hardwareRequirement": {
-        "vramTier": "8–12 GB",
+        "vramTier": "8–12 GB quantized",
         "ram": "16 GB minimum; 32 GB preferred",
-        "notes": "Quantized GGUF variants make local deployment practical on mid-range hardware."
+        "notes": "The official model card lists 8B, 70B, and 405B text models with 128K context; this catalog entry is the practical 8B local path."
       },
       "localCloud": "Local",
       "censorshipPosture": "Filtered / model-dependent",
-      "censorshipNote": "The instruct checkpoint has provider and model-card policies; downstream finetunes differ.",
+      "censorshipNote": "Meta's model card and downstream finetunes have different behavior and terms.",
       "license": "Llama 3.1 Community License",
       "cost": "Free weights subject to license; hardware/runtime cost applies",
-      "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
-      "verifiedOn": "2026-12-20",
+      "sourceUrl": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
+      "verifiedOn": "2027-01-01",
       "tags": [
         "GGUF",
         "8B",
@@ -147,7 +147,7 @@
       "id": "gemma-3-12b-gguf",
       "name": "Gemma 3 12B IT (GGUF)",
       "type": "Local multimodal generalist",
-      "description": "A compact Google open model family option for local chat and image-aware experiments.",
+      "description": "A 12B Gemma 3 instruction model for local text and image-input experiments when the machine can support its practical footprint.",
       "fitSignals": [
         "chat",
         "free",
@@ -164,12 +164,13 @@
         "private",
         "ram-only",
         "vram-12",
-        "vram-24"
+        "vram-24",
+        "m-task-code"
       ],
       "hardwareRequirement": {
         "vramTier": "12–16 GB quantized",
         "ram": "24 GB minimum; 32 GB preferred",
-        "notes": "Use a quantized build and a compatible runtime for lower-memory machines."
+        "notes": "The official card documents text/image input and 128K context for the 12B family size; quantization and runtime change actual requirements."
       },
       "localCloud": "Local",
       "censorshipPosture": "Filtered / model-dependent",
@@ -177,7 +178,7 @@
       "license": "Gemma Terms of Use",
       "cost": "Free weights; local hardware/runtime cost applies",
       "sourceUrl": "https://huggingface.co/google/gemma-3-12b-it",
-      "verifiedOn": "2026-12-20",
+      "verifiedOn": "2027-01-01",
       "tags": [
         "GGUF",
         "12B",
@@ -408,9 +409,9 @@
     },
     {
       "id": "openai-gpt-5",
-      "name": "OpenAI GPT-5 API",
+      "name": "OpenAI GPT-5.2 API",
       "type": "Cloud generalist API",
-      "description": "A hosted model path when capability and low setup matter more than local execution.",
+      "description": "A hosted GPT-5.2 path for text/image input, coding, structured outputs, tool calling, and long-context applications.",
       "fitSignals": [
         "api",
         "automation",
@@ -428,7 +429,8 @@
         "m-task-code",
         "no-gpu",
         "paid",
-        "provider-policy"
+        "provider-policy",
+        "m-task-images"
       ],
       "hardwareRequirement": {
         "vramTier": "None; cloud-only",
@@ -439,22 +441,22 @@
       "censorshipPosture": "Provider-filtered",
       "censorshipNote": "OpenAI API policy and model behavior apply.",
       "license": "API terms; no weight license",
-      "cost": "Usage-priced API",
-      "sourceUrl": "https://platform.openai.com/docs/models",
-      "verifiedOn": "2026-12-20",
+      "cost": "Usage-priced API; official page lists $1.75/1M input and $14/1M output for the default snapshot",
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.2",
+      "verifiedOn": "2027-01-01",
       "tags": [
         "API",
         "Hosted",
-        "Generalist"
+        "400K context"
       ],
       "isLessMainstream": false,
       "status": "active"
     },
     {
       "id": "anthropic-claude-sonnet",
-      "name": "Anthropic Claude Sonnet API",
+      "name": "Anthropic Claude Sonnet 5.6 API",
       "type": "Cloud reasoning and coding API",
-      "description": "A hosted Claude path for long-context reasoning, writing, and coding workflows.",
+      "description": "A hosted Claude Sonnet 5.6 path for fast long-context reasoning, writing, coding, and tool use.",
       "fitSignals": [
         "api",
         "automation",
@@ -470,7 +472,8 @@
         "m-task-code",
         "no-gpu",
         "paid",
-        "provider-policy"
+        "provider-policy",
+        "m-task-automation"
       ],
       "hardwareRequirement": {
         "vramTier": "None; cloud-only",
@@ -481,13 +484,13 @@
       "censorshipPosture": "Provider-filtered",
       "censorshipNote": "Anthropic usage policy and model behavior apply.",
       "license": "API terms; no weight license",
-      "cost": "Usage-priced API",
-      "sourceUrl": "https://docs.anthropic.com/en/docs/about-claude/models",
-      "verifiedOn": "2026-12-20",
+      "cost": "Usage-priced API; official overview lists $2/MTok input and $10/MTok output",
+      "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+      "verifiedOn": "2027-01-01",
       "tags": [
         "API",
         "Hosted",
-        "Long context"
+        "1M context"
       ],
       "isLessMainstream": false,
       "status": "active"

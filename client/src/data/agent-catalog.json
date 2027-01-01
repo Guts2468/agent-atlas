@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.19",
-  "lastUpdated": "2026-12-19",
-  "lastUpdatedLabel": "19 Dec 2026",
-  "sourcePolicy": "Primary project sites, official documentation, official repositories, model cards, and first-party pricing pages checked on 2026-12-19. Censorship posture is model/provider dependent unless a product documents a specific policy.",
+  "version": "2027.01.01",
+  "lastUpdated": "2027-01-01",
+  "lastUpdatedLabel": "1 Jan 2027",
+  "sourcePolicy": "Primary project sites, official documentation, official repositories, model cards, and first-party pricing pages checked on 2027-01-01. Censorship posture is model/provider dependent unless a product documents a specific policy.",
   "patterns": [
     {
       "id": "home-base",
@@ -1843,7 +1843,8 @@
         "long",
         "show-workflow",
         "supervised",
-        "workbench"
+        "workbench",
+        "h-setup-light-code"
       ],
       "cost": "Open-source self-hosting plus infrastructure; Cloud subscription plans vary",
       "localCloud": "Self-hosted or Cloud",
@@ -3128,6 +3129,273 @@
         "docsUrl": "2026-12-20"
       },
       "setupSourceNote": "A curated research index, not an installable app or package."
+    },
+    {
+      "status": "active",
+      "verifiedOn": "2027-01-01",
+      "verifiedOnByField": {
+        "officialHomepage": "2027-01-01",
+        "installMethod": "2027-01-01",
+        "installPlatforms": "2027-01-01",
+        "quickstartCommand": "2027-01-01",
+        "docsUrl": "2027-01-01"
+      },
+      "id": "claude-code",
+      "name": "Claude Code",
+      "type": "Terminal and IDE coding agent",
+      "description": "An agentic coding tool for terminal, IDE, desktop, and browser workflows, with repository edits, commands, Git, MCP, CI, and parallel-agent support.",
+      "pattern": "workbench",
+      "patterns": [
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Coding",
+        "MCP",
+        "Terminal"
+      ],
+      "fitSignals": [
+        "h-autonomy-copilot",
+        "h-autonomy-supervised",
+        "h-autonomy-tunable",
+        "h-budget-paid",
+        "h-budget-total",
+        "h-collab-solo",
+        "h-connect-dev",
+        "h-data-hybrid",
+        "h-intent-build",
+        "h-next-setup",
+        "h-rabbit-terminal-rabbit-hole",
+        "h-setup-code",
+        "h-setup-deep-code",
+        "h-shape-workbench",
+        "h-show-agent",
+        "h-work-long"
+      ],
+      "cost": "Subscription or API/provider costs vary",
+      "localCloud": "Local client with hosted model/provider",
+      "privacyControl": "Runs in the local project environment; model/provider data terms still apply",
+      "censorshipPosture": "Provider-filtered",
+      "censorshipNote": "Claude and any configured provider policies apply.",
+      "setupDifficulty": "Medium",
+      "idealUser": "Developers who want an agentic coding partner in their repository",
+      "why": "A current first-party coding route when the terminal, editor, and repository are the center of gravity.",
+      "strengths": "Repository context · commands · Git · MCP · parallel agents",
+      "tradeoff": "Requires developer comfort and a configured model account",
+      "sourceUrl": "https://claude.com/product/claude-code",
+      "officialHomepage": "https://claude.com/product/claude-code",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows (WSL)",
+        "web browser"
+      ],
+      "quickstartCommand": "curl -fsSL https://claude.ai/install.sh | bash",
+      "quickstartSourceUrl": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "docsUrl": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "setupSourceNote": "Official overview documents native install, Homebrew, WinGet, IDE, desktop, and browser surfaces."
+    },
+    {
+      "status": "active",
+      "verifiedOn": "2027-01-01",
+      "verifiedOnByField": {
+        "officialHomepage": "2027-01-01",
+        "installMethod": "2027-01-01",
+        "installPlatforms": "2027-01-01",
+        "quickstartCommand": "2027-01-01",
+        "docsUrl": "2027-01-01"
+      },
+      "id": "openai-codex",
+      "name": "OpenAI Codex",
+      "type": "Terminal and cloud coding agent",
+      "description": "OpenAI's coding agent for inspecting repositories, editing files, running commands, reviews, scripts, CI, skills, plugins, and subagents.",
+      "pattern": "workbench",
+      "patterns": [
+        "workbench",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Coding",
+        "CLI",
+        "Subagents"
+      ],
+      "fitSignals": [
+        "h-autonomy-copilot",
+        "h-autonomy-supervised",
+        "h-autonomy-tunable",
+        "h-budget-free",
+        "h-budget-paid",
+        "h-budget-small",
+        "h-collab-solo",
+        "h-connect-dev",
+        "h-data-hybrid",
+        "h-intent-build",
+        "h-next-setup",
+        "h-rabbit-terminal-rabbit-hole",
+        "h-setup-code",
+        "h-setup-deep-code",
+        "h-shape-workbench",
+        "h-show-agent",
+        "h-work-long"
+      ],
+      "cost": "Included with ChatGPT plans; API usage is usage-priced",
+      "localCloud": "Local CLI with hosted model/provider",
+      "privacyControl": "Local repository access with permission controls; hosted model terms apply",
+      "censorshipPosture": "Provider-filtered",
+      "censorshipNote": "OpenAI policy and configured model/provider behavior apply.",
+      "setupDifficulty": "Medium",
+      "idealUser": "Developers who want repository work, reviews, and automation from a Codex agent",
+      "why": "A first-party coding agent path spanning local CLI work and hosted agent workflows.",
+      "strengths": "CLI · scripts/CI · reviews · skills · subagents",
+      "tradeoff": "Usage and model access depend on the ChatGPT plan or API route",
+      "sourceUrl": "https://developers.openai.com/codex/cli/",
+      "officialHomepage": "https://chatgpt.com/codex/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "quickstartCommand": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+      "quickstartSourceUrl": "https://developers.openai.com/codex/cli/",
+      "docsUrl": "https://developers.openai.com/codex/cli/",
+      "setupSourceNote": "Official CLI docs document the installer and local repository workflow."
+    },
+    {
+      "status": "active",
+      "verifiedOn": "2027-01-01",
+      "verifiedOnByField": {
+        "officialHomepage": "2027-01-01",
+        "installMethod": "2027-01-01",
+        "installPlatforms": "2027-01-01",
+        "quickstartCommand": "2027-01-01",
+        "docsUrl": "2027-01-01"
+      },
+      "id": "cursor",
+      "name": "Cursor",
+      "type": "AI coding editor and agent",
+      "description": "An AI coding workspace with agents that plan, write, and review code across the desktop editor, CLI, web, and mobile surfaces.",
+      "pattern": "workbench",
+      "patterns": [
+        "workbench",
+        "local-layer"
+      ],
+      "tags": [
+        "Editor",
+        "Coding",
+        "Agents"
+      ],
+      "fitSignals": [
+        "h-autonomy-copilot",
+        "h-autonomy-supervised",
+        "h-autonomy-tunable",
+        "h-budget-free",
+        "h-budget-paid",
+        "h-budget-small",
+        "h-collab-solo",
+        "h-connect-dev",
+        "h-data-hybrid",
+        "h-intent-build",
+        "h-next-setup",
+        "h-rabbit-terminal-rabbit-hole",
+        "h-setup-code",
+        "h-setup-light-code",
+        "h-shape-workbench",
+        "h-show-agent",
+        "h-work-long"
+      ],
+      "cost": "Free tier; paid plans and usage vary",
+      "localCloud": "Local editor with hosted agent/model services",
+      "privacyControl": "Codebase-aware editor and agents; service and plan data policies apply",
+      "censorshipPosture": "Provider-filtered",
+      "censorshipNote": "Configured model/provider policies apply.",
+      "setupDifficulty": "Easy to medium",
+      "idealUser": "Developers who want an AI-native editor with agent workflows",
+      "why": "A polished workbench for people who want coding agents close to the editor and codebase.",
+      "strengths": "Editor · codebase context · agents · CLI/web surfaces",
+      "tradeoff": "The richest features depend on hosted services and paid usage",
+      "sourceUrl": "https://cursor.com/",
+      "officialHomepage": "https://cursor.com/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "quickstartCommand": null,
+      "quickstartSourceUrl": "https://cursor.com/download",
+      "docsUrl": "https://cursor.com/product",
+      "setupSourceNote": "Official download page documents desktop installers; the official docs route was not used because it returned unrelated content during verification."
+    },
+    {
+      "status": "active",
+      "verifiedOn": "2027-01-01",
+      "verifiedOnByField": {
+        "officialHomepage": "2027-01-01",
+        "installMethod": "2027-01-01",
+        "installPlatforms": "2027-01-01",
+        "quickstartCommand": "2027-01-01",
+        "docsUrl": "2027-01-01"
+      },
+      "id": "goose",
+      "name": "goose",
+      "type": "Open-source desktop and CLI agent",
+      "description": "Block's extensible agent available as a desktop app and CLI, with configurable providers and tool extensions.",
+      "pattern": "workbench",
+      "patterns": [
+        "workbench",
+        "local-layer",
+        "specialist-crew"
+      ],
+      "tags": [
+        "Open source",
+        "Desktop",
+        "CLI"
+      ],
+      "fitSignals": [
+        "h-autonomy-autonomous",
+        "h-autonomy-supervised",
+        "h-autonomy-tunable",
+        "h-budget-free",
+        "h-budget-small",
+        "h-budget-total",
+        "h-collab-solo",
+        "h-connect-api",
+        "h-connect-dev",
+        "h-data-hybrid",
+        "h-intent-build",
+        "h-intent-explore",
+        "h-next-setup",
+        "h-rabbit-terminal-rabbit-hole",
+        "h-setup-code",
+        "h-setup-deep-code",
+        "h-shape-workbench",
+        "h-show-agent",
+        "h-work-long"
+      ],
+      "cost": "Open source; model/provider and infrastructure costs vary",
+      "localCloud": "Local desktop/CLI with configurable providers",
+      "privacyControl": "Operator chooses provider and extensions; connected providers receive requests",
+      "censorshipPosture": "Model/provider-dependent",
+      "censorshipNote": "goose does not impose one universal model policy.",
+      "setupDifficulty": "Medium",
+      "idealUser": "Technical users who want an extensible agent shell across desktop and terminal",
+      "why": "A flexible open-source route when the agent's extensions and provider configuration matter as much as the chat surface.",
+      "strengths": "Desktop + CLI · provider choice · extensions",
+      "tradeoff": "Provider and extension configuration is part of the setup",
+      "sourceUrl": "https://block.github.io/goose/",
+      "officialHomepage": "https://block.github.io/goose/",
+      "installMethod": "download",
+      "installPlatforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "quickstartCommand": "curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh | bash",
+      "quickstartSourceUrl": "https://block.github.io/goose/docs/getting-started/installation/",
+      "docsUrl": "https://block.github.io/goose/docs/getting-started/installation/",
+      "setupSourceNote": "Official installation docs document desktop downloads, CLI installer, Homebrew, and provider setup."
     }
   ]
 }
