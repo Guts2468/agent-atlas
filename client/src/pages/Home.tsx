@@ -31,11 +31,37 @@ function decodeShare<T>(value: string | null): T | null {
   } catch { return null; }
 }
 
+const legacyAnswerAliases: Record<string, Record<string, string>> = {
+  goal: { automation: "h-intent-automation", build: "h-intent-build", thinking: "h-intent-thinking", explore: "h-intent-explore" },
+  tasks: { short: "h-work-short", long: "h-work-long", background: "h-work-background", mix: "h-work-mix" },
+  comfort: { "no-code": "h-setup-no-code", "light-code": "h-setup-light-code", code: "h-setup-code", "deep-code": "h-setup-deep-code" },
+  autonomy: { copilot: "h-autonomy-copilot", supervised: "h-autonomy-supervised", autonomous: "h-autonomy-autonomous", tunable: "h-autonomy-tunable" },
+  data: { hosted: "h-data-hosted", private: "h-data-private", local: "h-data-local", hybrid: "h-data-hybrid" },
+  integrations: { browser: "h-connect-browser", dev: "h-connect-dev", api: "h-connect-api", blank: "h-connect-blank" },
+  collab: { solo: "h-collab-solo", "small-team": "h-collab-small-team", team: "h-collab-team", platform: "h-collab-platform" },
+  budget: { free: "h-budget-free", small: "h-budget-small", paid: "h-budget-paid", total: "h-budget-total" },
+  shape: { home: "h-shape-home", workbench: "h-shape-workbench", crew: "h-shape-crew", network: "h-shape-network" },
+  experiment: { proven: "h-curiosity-proven", curious: "h-curiosity-curious", unusual: "h-curiosity-unusual", surprise: "h-curiosity-surprise" },
+  next: { step: "h-next-step", compare: "h-next-compare", setup: "h-next-setup", map: "h-next-map" },
+  joy: { "model-rabbit-hole": "h-joy-model-rabbit-hole", "show-media": "h-joy-creative-media", roleplay: "h-joy-roleplay", "agent-rabbit-hole": "h-joy-agent-rabbit-hole" },
+  rabbit: { "model-rabbit-hole": "h-rabbit-model-cards", "terminal-rabbit-hole": "h-rabbit-terminal-rabbit-hole", "show-workflow": "h-rabbit-workflows", "show-media": "h-rabbit-creative-media" },
+  show: { "show-model": "h-show-model", "show-media": "h-show-creative-media", "show-agent": "h-show-agent", "show-workflow": "h-show-workflow" },
+  edge: { "edge-mainstream": "h-edge-mainstream", "edge-open-models": "h-edge-open-models", "local-curiosity": "h-edge-local-curiosity" },
+  hardware: { "no-gpu": "m-hardware-no-gpu", "ram-only": "m-hardware-ram-only", "vram-8": "m-hardware-vram-8", "vram-12": "m-hardware-vram-12", "vram-24": "m-hardware-vram-24", "vram-48": "m-hardware-vram-48" },
+  privacy: { "local-first": "m-privacy-local-first", hybrid: "m-privacy-hybrid", "cloud-fine": "m-privacy-cloud" },
+  task: { chat: "m-task-chat", code: "m-task-code", images: "m-task-images", video: "m-task-video", automation: "m-task-automation" },
+  censorship: { unrestricted: "m-posture-unrestricted", balanced: "m-posture-balanced", "provider-policy": "m-posture-provider" },
+  setup: { easy: "m-setup-easy", "some-tuning": "m-setup-some-tuning", deep: "m-setup-deep" },
+};
+
 function cleanAnswers(raw: unknown, source: Question[]): AnswerMap {
   if (!raw || typeof raw !== "object") return {};
   const allowed = new globalThis.Map(source.map((question) => [question.id, new Set(question.options.map((option) => option.value))]));
   return Object.entries(raw as Record<string, unknown>).reduce<AnswerMap>((clean, [id, value]) => {
-    if (typeof value === "string" && allowed.get(id)?.has(value)) clean[id] = value;
+    if (typeof value === "string") {
+      const normalized = legacyAnswerAliases[id]?.[value] ?? value;
+      if (allowed.get(id)?.has(normalized)) clean[id] = normalized;
+    }
     return clean;
   }, {});
 }
@@ -88,6 +114,7 @@ function scoreToolComponents(tool: CatalogOption, answers: AnswerMap): ScoreComp
   if (answers.data === "h-data-hosted" && isLocalOnly(tool)) constraintAdjustment -= 8;
   if (answers.data === "h-data-hosted" && isHostedOnly(tool) && setupRank(tool.setupDifficulty) === 1) constraintAdjustment += 3;
   if (answers.budget === "h-budget-free" && isPaidOnly(tool)) constraintAdjustment -= 8;
+  if (answers.goal === "h-intent-build" && tool.fitSignals.includes("h-joy-creative-media") && !tool.fitSignals.includes("h-intent-build")) constraintAdjustment -= 25;
   const statusAdjustment = tool.status === "active" || tool.status === "active-technique" ? 0 : -12;
   return { matchedSignals: questionMatches, questionMatches, questionHits, patternBonus, curiosityBonus, constraintAdjustment, statusAdjustment, total: questionMatches + patternBonus + curiosityBonus + constraintAdjustment + statusAdjustment };
 }
@@ -197,6 +224,10 @@ function scoreModelComponents(model: ModelOption, answers: AnswerMap) {
   if (answers.privacy === "m-privacy-local-first" && model.localCloud.toLowerCase().includes("cloud") && available === 0) constraintAdjustment -= 12;
   if (answers.privacy === "m-privacy-cloud" && model.localCloud.toLowerCase().includes("local") && !model.localCloud.toLowerCase().includes("cloud")) constraintAdjustment -= 8;
   if (answers.budget === "m-budget-free" && /usage-priced|paid api|prepaid/i.test(model.cost)) constraintAdjustment -= 8;
+  if (answers.task === "m-task-code" && !model.fitSignals.includes("m-task-code")) constraintAdjustment -= 18;
+  if (answers.task === "m-task-video" && !model.fitSignals.includes("m-task-video")) constraintAdjustment -= 18;
+  if (answers.task === "m-task-images" && !model.fitSignals.includes("m-task-images")) constraintAdjustment -= 12;
+  if (answers.task === "m-task-automation" && !model.fitSignals.includes("m-task-automation")) constraintAdjustment -= 12;
   return { questionMatches, questionHits, hardwareConstraint, constraintAdjustment, total: questionMatches + constraintAdjustment };
 }
 function scoreModel(model: ModelOption, answers: AnswerMap) { return scoreModelComponents(model, answers).total; }
