@@ -1,152 +1,61 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-
-const catalogPath = resolve(process.cwd(), "client/src/data/agent-catalog.json");
-const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
-const modelCatalogPath = resolve(process.cwd(), "client/src/data/model-catalog.json");
-const modelCatalog = JSON.parse(await readFile(modelCatalogPath, "utf8"));
-
-// Keep these formulas aligned with scoreToolComponents in client/src/pages/Home.tsx.
+const catalog = JSON.parse(await readFile(resolve(process.cwd(), "client/src/data/agent-catalog.json"), "utf8"));
+const modelCatalog = JSON.parse(await readFile(resolve(process.cwd(), "client/src/data/model-catalog.json"), "utf8"));
 const patternOrder = ["home-base", "workbench", "specialist-crew", "local-layer"];
-function scoreToolComponents(tool, answers) {
-  const matchedSignals = Object.values(answers).reduce((score, answer) => score + (tool.fitSignals.includes(answer) ? 2 : 0), 0);
-  const patternBonus = (answers.shape === "home" && tool.pattern === "home-base") || (answers.shape === "workbench" && tool.pattern === "workbench") || (answers.shape === "crew" && tool.pattern === "specialist-crew") || (answers.shape === "network" && tool.pattern === "local-layer") ? 1 : 0;
-  const curiosityBonus = answers.experiment === "unusual" || answers.experiment === "surprise" ? (tool.fitSignals.includes("model-rabbit-hole") || tool.fitSignals.includes("edge-open-models") ? 3 : 0) : 0;
-  const statusAdjustment = tool.status === "active" || tool.status === "active-technique" ? 0 : -12;
-  return { matchedSignals, patternBonus, curiosityBonus, statusAdjustment, total: matchedSignals + patternBonus + curiosityBonus + statusAdjustment };
-}
-function scoreModelComponents(model, answers) {
-  const hardware = (model.fitSignals.includes(answers.hardware) ? 5 : 0) + (answers.hardware === "no-gpu" && model.localCloud === "Cloud" ? 5 : 0) + (answers.hardware === "ram-only" && model.fitSignals.includes("ram-only") ? 5 : 0);
-  const privacy = answers.privacy === "local-first" && model.localCloud.includes("Local") ? 5 : answers.privacy === "cloud-fine" && model.localCloud.includes("Cloud") ? 4 : answers.privacy === "hybrid" ? 2 : 0;
-  const task = model.fitSignals.includes(answers.task) ? 5 : 0;
-  const censorship = answers.censorship === "unrestricted" && (model.fitSignals.includes("unrestricted") || model.fitSignals.includes("edge-open-models")) ? 7 : answers.censorship === "provider-policy" && model.fitSignals.includes("provider-policy") ? 5 : answers.censorship === "balanced" && !model.fitSignals.includes("unrestricted") ? 2 : 0;
-  const budget = model.fitSignals.includes(answers.budget) ? 3 : 0;
-  const setup = answers.setup === "deep" && (model.fitSignals.includes("model-rabbit-hole") || model.isLessMainstream) ? 4 : answers.setup === "easy" && (model.fitSignals.includes("proven") || model.localCloud === "Cloud") ? 3 : 0;
-  return { hardware, privacy, task, censorship, budget, setup, total: hardware + privacy + task + censorship + budget + setup };
-}
-function scoreTool(tool, answers) { return scoreToolComponents(tool, answers).total; }
-function scoreModel(model, answers) { return scoreModelComponents(model, answers).total; }
-
-const personas = [
-  {
-    id: "curious-teen-creator",
-    description: "A curious teenager who loves browsing Hugging Face and making videos",
-    answers: {
-      goal: "explore",
-      tasks: "mix",
-      comfort: "no-code",
-      autonomy: "copilot",
-      data: "local",
-      integrations: "blank",
-      collab: "solo",
-      budget: "free",
-      shape: "home",
-      experiment: "curious",
-      next: "map",
-      joy: "show-media",
-      rabbit: "model-rabbit-hole",
-      show: "show-media",
-      edge: "local-curiosity",
-    },
-  },
-  {
-    id: "local-solo-developer",
-    description: "A solo developer who wants everything local and unrestricted",
-    answers: {
-      goal: "build",
-      tasks: "long",
-      comfort: "deep-code",
-      autonomy: "tunable",
-      data: "local",
-      integrations: "dev",
-      collab: "solo",
-      budget: "free",
-      shape: "workbench",
-      experiment: "unusual",
-      next: "setup",
-      joy: "model-rabbit-hole",
-      rabbit: "terminal-rabbit-hole",
-      show: "show-model",
-      edge: "edge-open-models",
-    },
-  },
-  {
-    id: "small-business-ops",
-    description: "A small business ops person who wants n8n-style automation",
-    answers: {
-      goal: "automation",
-      tasks: "long",
-      comfort: "light-code",
-      autonomy: "supervised",
-      data: "hybrid",
-      integrations: "api",
-      collab: "small-team",
-      budget: "small",
-      shape: "workbench",
-      experiment: "proven",
-      next: "step",
-      joy: "agent-rabbit-hole",
-      rabbit: "show-workflow",
-      show: "show-workflow",
-      edge: "edge-mainstream",
-    },
-  },
-  {
-    id: "round2-12gb-unrestricted-local-coding",
-    description: "A user with a 12GB GPU who wants unrestricted local coding",
-    round: 2,
-    harness: "local coding harness",
-    answers: {
-      hardware: "vram-12",
-      privacy: "local-first",
-      task: "code",
-      censorship: "unrestricted",
-      budget: "free",
-      setup: "deep",
-    },
-  },
+const tw={goal:3,tasks:2,comfort:5,autonomy:2,data:5,integrations:2,collab:2,budget:5,shape:2,experiment:2,next:1,joy:3,rabbit:2,show:2,edge:3};
+const mw={hardware:10,privacy:5,task:5,censorship:5,budget:4,setup:3};
+const setupRank=v=>/high|deep/i.test(v)?3:/medium/i.test(v)?2:1;
+const hosted=t=>/^cloud$/i.test(t.localCloud)||/vendor-hosted/i.test(t.privacyControl??"");
+const local=t=>/^(local|local-first|self-hosted)$/i.test(t.localCloud)||/^local-first/i.test(t.localCloud);
+const paid=t=>!/(free|open|apache|mit|agpl|gpl|public|community)/i.test(t.cost)&&/(paid|subscription|enterprise|\$)/i.test(t.cost);
+const toolQuestions=["goal","tasks","comfort","autonomy","data","integrations","collab","budget","shape","experiment","next","joy","rabbit","show","edge"];
+const modelQuestions=["hardware","privacy","task","censorship","budget","setup"];
+function scoreToolComponents(t,a){const hits=toolQuestions.filter(q=>a[q]&&t.fitSignals.includes(a[q]));const questionMatches=hits.reduce((n,q)=>n+(tw[q]??1),0);const patternBonus=(a.shape==="h-shape-home"&&t.pattern==="home-base")||(a.shape==="h-shape-workbench"&&t.pattern==="workbench")||(a.shape==="h-shape-crew"&&t.pattern==="specialist-crew")||(a.shape==="h-shape-network"&&t.pattern==="local-layer")?2:0;const curiosityBonus=(a.experiment==="h-curiosity-unusual"||a.experiment==="h-curiosity-surprise")&&(t.fitSignals.includes("h-joy-model-rabbit-hole")||t.fitSignals.includes("h-edge-lower-refusal")||t.fitSignals.includes("h-edge-open-models"))?2:0;let constraintAdjustment=0;if(a.comfort==="h-setup-no-code"&&setupRank(t.setupDifficulty)>=3)constraintAdjustment-=10;if(a.comfort==="h-setup-no-code"&&setupRank(t.setupDifficulty)===1&&hosted(t))constraintAdjustment+=3;if(a.data==="h-data-local"&&hosted(t))constraintAdjustment-=12;if(a.data==="h-data-hosted"&&local(t))constraintAdjustment-=8;if(a.data==="h-data-hosted"&&hosted(t)&&setupRank(t.setupDifficulty)===1)constraintAdjustment+=3;if(a.budget==="h-budget-free"&&paid(t))constraintAdjustment-=8;if(a.goal==="h-intent-build"&&t.fitSignals.includes("h-joy-creative-media")&&!t.fitSignals.includes("h-intent-build"))constraintAdjustment-=25;const statusAdjustment=t.status==="active"||t.status==="active-technique"?0:-12;return{matchedSignals:questionMatches,questionMatches,questionHits:hits,patternBonus,curiosityBonus,constraintAdjustment,statusAdjustment,total:questionMatches+patternBonus+curiosityBonus+constraintAdjustment+statusAdjustment};}
+function hardwareRank(m){const x=`${m.hardwareRequirement.vramTier} ${m.hardwareRequirement.notes??""}`.toLowerCase();if(m.localCloud.toLowerCase().includes("cloud")||x.includes("cloud-only")||x.includes("none locally"))return 0;if(/[4–8]|8–12|8–16/.test(x))return 8;if(x.includes("12–16"))return 12;if(x.includes("16–24")||x.includes("24 gb"))return 24;return 48;}
+function scoreModelComponents(m,a){const hits=modelQuestions.filter(q=>a[q]&&m.fitSignals.includes(a[q]));const questionMatches=hits.reduce((n,q)=>n+(mw[q]??1),0);const av=hardwareRank(m);let hardwareConstraint=a.hardware==="m-hardware-no-gpu"?(av===0?12:-35):a.hardware==="m-hardware-ram-only"?(av<=8?10:-25):a.hardware==="m-hardware-vram-8"?(av<=8?10:-25):a.hardware==="m-hardware-vram-12"?(av<=12?10:-25):a.hardware==="m-hardware-vram-24"?(av<=24?10:-15):10;let constraintAdjustment=hardwareConstraint;if(a.privacy==="m-privacy-local-first"&&m.localCloud.toLowerCase().includes("cloud")&&av===0)constraintAdjustment-=12;if(a.privacy==="m-privacy-cloud"&&m.localCloud.toLowerCase().includes("local")&&!m.localCloud.toLowerCase().includes("cloud"))constraintAdjustment-=8;if(a.budget==="m-budget-free"&&/usage-priced|paid api|prepaid/i.test(m.cost))constraintAdjustment-=8;if(a.task==="m-task-code"&&!m.fitSignals.includes("m-task-code"))constraintAdjustment-=18;if(a.task==="m-task-video"&&!m.fitSignals.includes("m-task-video"))constraintAdjustment-=18;if(a.task==="m-task-images"&&!m.fitSignals.includes("m-task-images"))constraintAdjustment-=12;if(a.task==="m-task-automation"&&!m.fitSignals.includes("m-task-automation"))constraintAdjustment-=12;return{questionMatches,questionHits:hits,hardwareConstraint,constraintAdjustment,total:questionMatches+constraintAdjustment};}
+const A={goal:"h-intent-explore",tasks:"h-work-mix",comfort:"h-setup-no-code",autonomy:"h-autonomy-copilot",data:"h-data-local",integrations:"h-connect-blank",collab:"h-collab-solo",budget:"h-budget-free",shape:"h-shape-home",experiment:"h-curiosity-curious",next:"h-next-map",joy:"h-joy-creative-media",rabbit:"h-rabbit-model-cards",show:"h-show-creative-media",edge:"h-edge-local-curiosity"};
+const personas=[
+{id:"curious-teen-creator",description:"A curious teenager who loves browsing Hugging Face and making videos",answers:A},
+{id:"local-solo-developer",description:"A solo developer who wants everything local and unrestricted",answers:{goal:"h-intent-build",tasks:"h-work-long",comfort:"h-setup-deep-code",autonomy:"h-autonomy-tunable",data:"h-data-local",integrations:"h-connect-dev",collab:"h-collab-solo",budget:"h-budget-free",shape:"h-shape-workbench",experiment:"h-curiosity-unusual",next:"h-next-setup",joy:"h-joy-model-rabbit-hole",rabbit:"h-rabbit-terminal-rabbit-hole",show:"h-show-model",edge:"h-edge-open-models"}},
+{id:"small-business-ops",description:"A small business ops person who wants n8n-style automation",answers:{goal:"h-intent-automation",tasks:"h-work-long",comfort:"h-setup-light-code",autonomy:"h-autonomy-supervised",data:"h-data-hybrid",integrations:"h-connect-api",collab:"h-collab-small-team",budget:"h-budget-small",shape:"h-shape-workbench",experiment:"h-curiosity-proven",next:"h-next-step",joy:"h-joy-agent-rabbit-hole",rabbit:"h-rabbit-workflows",show:"h-show-workflow",edge:"h-edge-mainstream"}},
+{id:"no-code-hosted-chat",description:"A no-code user who wants easy hosted chat",answers:{goal:"h-intent-thinking",tasks:"h-work-short",comfort:"h-setup-no-code",autonomy:"h-autonomy-copilot",data:"h-data-hosted",integrations:"h-connect-browser",collab:"h-collab-solo",budget:"h-budget-paid",shape:"h-shape-home",experiment:"h-curiosity-proven",next:"h-next-step",joy:"h-joy-roleplay",rabbit:"h-rabbit-creative-media",show:"h-show-agent",edge:"h-edge-mainstream"}},
+{id:"coding-builder",description:"A coding builder who wants a configurable development workbench",answers:{goal:"h-intent-build",tasks:"h-work-long",comfort:"h-setup-code",autonomy:"h-autonomy-tunable",data:"h-data-hybrid",integrations:"h-connect-dev",collab:"h-collab-solo",budget:"h-budget-small",shape:"h-shape-workbench",experiment:"h-curiosity-curious",next:"h-next-setup",joy:"h-joy-agent-rabbit-hole",rabbit:"h-rabbit-terminal-rabbit-hole",show:"h-show-agent",edge:"h-edge-open-models"}}
 ];
-
-const harnessResults = personas.filter((persona) => !persona.round).map((persona) => {
-  const ranked = [...catalog.options]
-    .map((tool) => ({
-      name: tool.name,
-      id: tool.id,
-      pattern: tool.pattern,
-      status: tool.status,
-      components: scoreToolComponents(tool, persona.answers),
-      score: scoreTool(tool, persona.answers),
-    }))
-    .sort((a, b) => b.score - a.score || patternOrder.indexOf(a.pattern) - patternOrder.indexOf(b.pattern) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-
-  return {
-    id: persona.id,
-    description: persona.description,
-    top3: ranked.slice(0, 3),
-  };
-});
-
-const round2Persona = personas.find((persona) => persona.round === 2);
-const modelResults = [...modelCatalog.options]
-  .map((model) => ({
-    name: model.name,
-    id: model.id,
-    localCloud: model.localCloud,
-    isLessMainstream: model.isLessMainstream,
-    components: scoreModelComponents(model, round2Persona.answers),
-    score: scoreModel(model, round2Persona.answers),
-  }))
-   .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-
-console.log(JSON.stringify({
-  catalogVersion: catalog.version,
-  lastUpdated: catalog.lastUpdated,
-  results: harnessResults,
-  modelCatalogVersion: modelCatalog.version,
-  modelCatalogLastUpdated: modelCatalog.lastUpdated,
-  round2: {
-    id: round2Persona.id,
-    description: round2Persona.description,
-    top3: modelResults.slice(0, 3),
-  },
-}, null, 2));
+const round2={id:"round2-12gb-unrestricted-local-coding",description:"A user with a 12GB GPU who wants unrestricted local coding",answers:{hardware:"m-hardware-vram-12",privacy:"m-privacy-local-first",task:"m-task-code",censorship:"m-posture-unrestricted",budget:"m-budget-free",setup:"m-setup-deep"}};
+const rank=(items,a,fn)=> items.map(x=>({name:x.name,id:x.id,pattern:x.pattern,status:x.status,tool:x,components:fn(x,a),score:fn(x,a).total})).sort((a,b)=>b.score-a.score||patternOrder.indexOf(a.pattern)-patternOrder.indexOf(b.pattern)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+const shortlist=(ranked,a)=>{const active=ranked.filter(x=>x.status==="active"||x.status==="active-technique");if(!active.length)return[];const bestScore=active[0].score;const threshold=Math.max(10,bestScore-10);const eligible=x=>{const t=x.tool;if(x.score<threshold)return false;if(a.comfort==="h-setup-no-code"&&setupRank(t.setupDifficulty)>=3)return false;if(a.data==="h-data-local"&&hosted(t))return false;if(a.data==="h-data-hosted"&&local(t))return false;if(a.budget==="h-budget-free"&&paid(t))return false;if(a.goal==="h-intent-build"&&t.fitSignals.includes("h-joy-creative-media")&&!t.fitSignals.includes("h-intent-build"))return false;return true;};return active.filter(eligible).slice(0,3);};
+const display=x=>({name:x.name,id:x.id,pattern:x.pattern,status:x.status,components:x.components,score:x.score});
+const answerValues=["h-intent-automation","h-intent-build","h-intent-thinking","h-intent-explore","h-work-short","h-work-long","h-work-background","h-work-mix","h-setup-no-code","h-setup-light-code","h-setup-code","h-setup-deep-code","h-autonomy-copilot","h-autonomy-supervised","h-autonomy-autonomous","h-autonomy-tunable","h-data-hosted","h-data-private","h-data-local","h-data-hybrid","h-connect-browser","h-connect-dev","h-connect-api","h-connect-blank","h-collab-solo","h-collab-small-team","h-collab-team","h-collab-platform","h-budget-free","h-budget-small","h-budget-paid","h-budget-total","h-shape-home","h-shape-workbench","h-shape-crew","h-shape-network","h-curiosity-proven","h-curiosity-curious","h-curiosity-unusual","h-curiosity-surprise","h-next-step","h-next-compare","h-next-setup","h-next-map","h-joy-model-rabbit-hole","h-joy-creative-media","h-joy-roleplay","h-joy-agent-rabbit-hole","h-rabbit-model-cards","h-rabbit-terminal-rabbit-hole","h-rabbit-workflows","h-rabbit-creative-media","h-show-model","h-show-creative-media","h-show-agent","h-show-workflow","h-edge-mainstream","h-edge-open-models","h-edge-lower-refusal","h-edge-local-curiosity","m-hardware-no-gpu","m-hardware-ram-only","m-hardware-vram-8","m-hardware-vram-12","m-hardware-vram-24","m-hardware-vram-48","m-privacy-local-first","m-privacy-hybrid","m-privacy-cloud","m-task-chat","m-task-code","m-task-images","m-task-video","m-task-automation","m-posture-unrestricted","m-posture-balanced","m-posture-provider","m-budget-free","m-budget-small","m-budget-paid","m-setup-easy","m-setup-some-tuning","m-setup-deep"];
+const allValues=[...new Set(answerValues)];
+const signalUniverse=[...catalog.options.flatMap(x=>x.fitSignals),...modelCatalog.options.flatMap(x=>x.fitSignals)];
+const unused=allValues.filter(v=>!signalUniverse.includes(v));
+const duplicateValues=answerValues.length-new Set(answerValues).size;
+const failures=[];
+const assertGate=(condition,message)=>{if(!condition)failures.push(message);};
+assertGate(unused.length===0,`unused questionnaire values: ${unused.join(", ")}`);
+assertGate(duplicateValues===0,`duplicate questionnaire values: ${duplicateValues}`);
+const activeHarnesses=catalog.options.filter(x=>x.status==="active"||x.status==="active-technique");
+const activeModels=modelCatalog.options.filter(x=>x.status==="active");
+assertGate(activeHarnesses.every(x=>Array.isArray(x.fitSignals)&&x.fitSignals.length>0&&x.fitSignals.some(signal=>signal.startsWith("h-"))),"every active harness must have namespaced h- fitSignals");
+assertGate(activeModels.every(x=>Array.isArray(x.fitSignals)&&x.fitSignals.length>0&&x.fitSignals.some(signal=>signal.startsWith("m-"))),"every active model must have namespaced m- fitSignals");
+const results=personas.map(p=>{const ranked=rank(catalog.options,p.answers,scoreToolComponents);return{id:p.id,description:p.description,rawTop3:ranked.slice(0,3).map(display),uiShortlist:shortlist(ranked,p.answers).map(display)};});
+assertGate(results.every(result=>result.uiShortlist.every(item=>item.status===undefined||item.status==="active"||item.status==="active-technique")),"UI shortlists must exclude archived/discontinued tools");
+const byId=id=>results.find(result=>result.id===id).uiShortlist;
+const curious=byId("curious-teen-creator");
+assertGate(curious.some(item=>["openfilm","comfyui","stable-diffusion-webui-forge"].includes(item.id)),"curious teen shortlist must include a media tool");
+const codingIds=new Set(["openhands","cline","aider","opencode","zed-acp","crewai","claude-code","openai-codex","cursor","goose"]);
+for (const personaId of ["local-solo-developer","coding-builder"]) assertGate(byId(personaId).every(item=>codingIds.has(item.id)),`${personaId} shortlist must contain coding/dev tools only`);
+assertGate(byId("small-business-ops").some(item=>["n8n","flowise","dify"].includes(item.id)),"small-business shortlist must include n8n, Flowise, or Dify");
+const noCode=byId("no-code-hosted-chat");
+assertGate(noCode.some(item=>["chatgpt","claude-projects"].includes(item.id)),"no-code hosted shortlist must include ChatGPT or Claude + Projects");
+const forbiddenResearchRoleplay=new Set(["sillytavern","koboldcpp","abliteration","abliteration-ai","awesome-refusal-suppression"]);
+assertGate(noCode.every(item=>!forbiddenResearchRoleplay.has(item.id)&&!/(roleplay|research)/i.test(`${item.name} ${item.type}`)),"no-code hosted shortlist contains a research/roleplay tool");
+const round2Ranked=rank(modelCatalog.options,round2.answers,scoreModelComponents);
+const round2Top3=round2Ranked.slice(0,3);
+assertGate(round2Top3.every(item=>!item.tool.fitSignals.includes("m-task-video")&&!item.tool.fitSignals.includes("m-task-images")),"round2 coding shortlist must not include video/image models");
+assertGate(round2Top3.some(item=>item.tool.fitSignals.includes("m-posture-unrestricted")&&item.tool.fitSignals.includes("m-task-code")),"round2 coding shortlist must include an unrestricted coding-capable model");
+const litellm=catalog.options.find(x=>x.id==="litellm");
+assertGate(litellm?.quickstartCommand==='pip install "litellm[proxy]"',"LiteLLM quickstart command changed");
+console.log(JSON.stringify({catalogVersion:catalog.version,modelCatalogVersion:modelCatalog.version,answerAudit:{uniqueValues:allValues.length,duplicateValues,unusedValues:unused,allValuesUsed:unused.length===0},gate:{passed:failures.length===0,failures},results,round2:{id:round2.id,description:round2.description,top3:round2Top3.map(display)}},null,2));
+if(failures.length)process.exitCode=1;
