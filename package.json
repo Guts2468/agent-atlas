@@ -14,7 +14,8 @@
     "db:migrate": "drizzle-kit migrate",
     "dev:static": "vite --host 0.0.0.0 --port ${PORT:-3000} --strictPort",
     "build:static": "vite build",
-    "self-test:personas": "node scripts/persona-self-test.mjs"
+    "self-test:personas": "node scripts/persona-self-test.mjs",
+    "verify:catalog": "node scripts/verify-catalog-sources.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1164.0",
