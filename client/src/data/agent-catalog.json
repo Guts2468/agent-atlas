@@ -49,7 +49,18 @@
         "home",
         "proven",
         "show-agent",
-        "edge-mainstream"
+        "edge-mainstream",
+        "h-intent-thinking",
+        "h-work-short",
+        "h-setup-no-code",
+        "h-autonomy-copilot",
+        "h-data-hosted",
+        "h-connect-browser",
+        "h-budget-paid",
+        "h-shape-home",
+        "h-curiosity-proven",
+        "h-next-step",
+        "h-edge-mainstream"
       ],
       "cost": "Free tier; paid plans and usage vary",
       "localCloud": "Cloud",
@@ -107,7 +118,17 @@
         "hosted",
         "home",
         "curious",
-        "show-compare"
+        "show-compare",
+        "h-intent-thinking",
+        "h-work-short",
+        "h-setup-no-code",
+        "h-autonomy-copilot",
+        "h-data-hosted",
+        "h-connect-browser",
+        "h-budget-paid",
+        "h-shape-home",
+        "h-curiosity-proven",
+        "h-edge-mainstream"
       ],
       "cost": "Free tier; paid plans vary",
       "localCloud": "Cloud",
@@ -164,7 +185,13 @@
         "home",
         "models",
         "model-rabbit-hole",
-        "local-curiosity"
+        "local-curiosity",
+        "h-intent-thinking",
+        "h-setup-no-code",
+        "h-data-hybrid",
+        "h-connect-blank",
+        "h-next-compare",
+        "h-show-model"
       ],
       "cost": "Official page does not state one complete price schedule",
       "localCloud": "Hybrid",
@@ -222,7 +249,10 @@
         "hybrid",
         "home",
         "models",
-        "local-curiosity"
+        "local-curiosity",
+        "h-setup-no-code",
+        "h-data-hybrid",
+        "h-collab-solo"
       ],
       "cost": "Apache-2.0 software; provider and hardware costs vary",
       "localCloud": "Hybrid",
@@ -281,7 +311,11 @@
         "hybrid",
         "home",
         "workbench",
-        "show-agent"
+        "show-agent",
+        "h-work-mix",
+        "h-data-private",
+        "h-budget-free",
+        "h-shape-home"
       ],
       "cost": "MIT software; hosted instance, infrastructure, and providers may cost",
       "localCloud": "Hybrid",
@@ -339,7 +373,12 @@
         "local",
         "home",
         "models",
-        "show-agent"
+        "show-agent",
+        "h-work-mix",
+        "h-data-private",
+        "h-budget-small",
+        "h-curiosity-curious",
+        "h-next-setup"
       ],
       "cost": "Open WebUI License; hosting and model/provider costs vary",
       "localCloud": "Hybrid",
@@ -400,7 +439,8 @@
         "home",
         "models",
         "roleplay",
-        "show-world"
+        "show-world",
+        "h-joy-roleplay"
       ],
       "cost": "AGPL-3.0 software; connected APIs or local hardware may cost",
       "localCloud": "Hybrid",
@@ -464,7 +504,13 @@
         "home",
         "crew",
         "show-agent",
-        "agent-rabbit-hole"
+        "agent-rabbit-hole",
+        "h-intent-explore",
+        "h-work-background",
+        "h-autonomy-autonomous",
+        "h-curiosity-surprise",
+        "h-joy-agent-rabbit-hole",
+        "h-show-agent"
       ],
       "cost": "MIT software; model, messaging, hardware, and infrastructure costs vary",
       "localCloud": "Local-first hybrid",
@@ -527,7 +573,10 @@
         "hybrid",
         "home",
         "crew",
-        "agent-rabbit-hole"
+        "agent-rabbit-hole",
+        "h-work-background",
+        "h-autonomy-autonomous",
+        "h-joy-agent-rabbit-hole"
       ],
       "cost": "MIT software; model, VPS, GPU, serverless, and messaging costs vary",
       "localCloud": "Local-first hybrid",
@@ -590,7 +639,15 @@
         "home",
         "models",
         "model-rabbit-hole",
-        "local-curiosity"
+        "local-curiosity",
+        "h-data-local",
+        "h-connect-blank",
+        "h-collab-solo",
+        "h-budget-free",
+        "h-next-step",
+        "h-joy-model-rabbit-hole",
+        "h-show-model",
+        "h-edge-open-models"
       ],
       "cost": "Local use is $0 on the listed individual plan; cloud is pay-per-token and paid plans vary",
       "localCloud": "Hybrid",
@@ -649,7 +706,12 @@
         "workbench",
         "models",
         "model-rabbit-hole",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-setup-deep-code",
+        "h-data-local",
+        "h-budget-free",
+        "h-rabbit-terminal-rabbit-hole",
+        "h-edge-open-models"
       ],
       "cost": "MIT software; compute and model licenses are separate",
       "localCloud": "Local-first; cloud deployment is possible",
@@ -711,7 +773,10 @@
         "models",
         "roleplay",
         "model-rabbit-hole",
-        "show-world"
+        "show-world",
+        "h-data-local",
+        "h-joy-roleplay",
+        "h-edge-local-curiosity"
       ],
       "cost": "AGPL-3.0 software; external providers and cloud GPUs may cost",
       "localCloud": "Local-first hybrid",
@@ -835,7 +900,13 @@
         "workbench",
         "models",
         "model-rabbit-hole",
-        "show-model"
+        "show-model",
+        "h-intent-explore",
+        "h-curiosity-curious",
+        "h-next-map",
+        "h-joy-model-rabbit-hole",
+        "h-rabbit-model-cards",
+        "h-edge-local-curiosity"
       ],
       "cost": "Public access mixes with paid storage, inference, hardware, and organization features",
       "localCloud": "Hybrid ecosystem",
@@ -895,7 +966,10 @@
         "workbench",
         "models",
         "model-rabbit-hole",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-curiosity-unusual",
+        "h-joy-model-rabbit-hole",
+        "h-rabbit-model-cards"
       ],
       "cost": "Apache-2.0 software; GPU rental, hardware, and connected providers may cost",
       "localCloud": "Local-first hybrid",
@@ -958,7 +1032,15 @@
         "hybrid",
         "crew",
         "workbench",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-intent-build",
+        "h-work-long",
+        "h-autonomy-tunable",
+        "h-connect-browser",
+        "h-collab-platform",
+        "h-budget-total",
+        "h-shape-crew",
+        "h-show-agent"
       ],
       "cost": "MIT software; model/provider, infrastructure, and optional Cloud/Enterprise costs vary",
       "localCloud": "Local-first hybrid",
@@ -1016,7 +1098,8 @@
         "local",
         "crew",
         "agent-rabbit-hole",
-        "show-agent"
+        "show-agent",
+        "h-autonomy-autonomous"
       ],
       "cost": "MIT software; connected AI accounts, APIs, local models, and infrastructure vary",
       "localCloud": "Self-hosted",
@@ -1075,7 +1158,12 @@
         "local",
         "hybrid",
         "workbench",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-intent-build",
+        "h-setup-light-code",
+        "h-autonomy-copilot",
+        "h-connect-dev",
+        "h-shape-workbench"
       ],
       "cost": "Apache-2.0 software; provider/API or local inference costs vary",
       "localCloud": "Local client with hybrid providers",
@@ -1184,7 +1272,13 @@
         "local",
         "hybrid",
         "workbench",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-intent-build",
+        "h-setup-light-code",
+        "h-autonomy-tunable",
+        "h-connect-dev",
+        "h-collab-solo",
+        "h-rabbit-terminal-rabbit-hole"
       ],
       "cost": "Free client; provider/API or local inference costs vary",
       "localCloud": "Local client with hybrid models",
@@ -1243,7 +1337,10 @@
         "local",
         "hybrid",
         "workbench",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-intent-build",
+        "h-setup-code",
+        "h-connect-dev"
       ],
       "cost": "MIT software; optional Console/Go plans and provider usage vary",
       "localCloud": "Self-run client with optional managed services",
@@ -1302,7 +1399,8 @@
         "hybrid",
         "crew",
         "workbench",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-collab-platform"
       ],
       "cost": "Apache-licensed protocol; editor, agent, model, and provider costs vary",
       "localCloud": "Local subprocess or remote agent protocol",
@@ -1355,7 +1453,18 @@
         "hybrid",
         "api",
         "workbench",
-        "show-workflow"
+        "show-workflow",
+        "h-intent-automation",
+        "h-setup-light-code",
+        "h-autonomy-supervised",
+        "h-connect-api",
+        "h-collab-small-team",
+        "h-budget-small",
+        "h-shape-workbench",
+        "h-curiosity-proven",
+        "h-next-setup",
+        "h-rabbit-workflows",
+        "h-show-workflow"
       ],
       "cost": "Free self-hosted Community edition; Cloud and paid self-hosted plans vary",
       "localCloud": "Cloud or self-hosted",
@@ -1412,7 +1521,15 @@
         "hybrid",
         "api",
         "workbench",
-        "show-workflow"
+        "show-workflow",
+        "h-intent-automation",
+        "h-autonomy-supervised",
+        "h-connect-api",
+        "h-collab-small-team",
+        "h-budget-small",
+        "h-next-compare",
+        "h-rabbit-workflows",
+        "h-show-workflow"
       ],
       "cost": "Open-source self-hosting plus infrastructure; Cloud subscription plans vary",
       "localCloud": "Self-hosted or Cloud",
@@ -1470,7 +1587,11 @@
         "api",
         "workbench",
         "show-workflow",
-        "platform"
+        "platform",
+        "h-intent-automation",
+        "h-data-hybrid",
+        "h-collab-team",
+        "h-budget-total"
       ],
       "cost": "Cloud free tier and paid workspaces; self-hosting adds infrastructure and provider costs",
       "localCloud": "Cloud or Docker self-hosted",
@@ -1530,7 +1651,13 @@
         "api",
         "workbench",
         "platform",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-setup-code",
+        "h-connect-api",
+        "h-collab-platform",
+        "h-budget-total",
+        "h-shape-network",
+        "h-next-map"
       ],
       "cost": "Self-hosted gateway is open source; Enterprise is sales-led; provider costs are separate",
       "localCloud": "Self-hosted or customer VPC",
@@ -1589,7 +1716,11 @@
         "api",
         "crew",
         "platform",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-work-long",
+        "h-setup-deep-code",
+        "h-collab-small-team",
+        "h-shape-crew"
       ],
       "cost": "Open-source framework; AMP and Factory offerings are sales-led; provider/infrastructure costs vary",
       "localCloud": "Local, self-hosted Factory, or hosted AMP",
@@ -1647,7 +1778,8 @@
         "api",
         "crew",
         "platform",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-shape-crew"
       ],
       "cost": "Apache-2.0 software; model/API and infrastructure costs vary",
       "localCloud": "Self-hosted",
@@ -1753,7 +1885,12 @@
         "crew",
         "workbench",
         "platform",
-        "terminal-rabbit-hole"
+        "terminal-rabbit-hole",
+        "h-work-long",
+        "h-setup-deep-code",
+        "h-autonomy-tunable",
+        "h-collab-team",
+        "h-shape-network"
       ],
       "cost": "MIT library is free; LangSmith hosted plans and provider costs vary",
       "localCloud": "Library, self-hosted, Hybrid, or Cloud",
@@ -1808,7 +1945,14 @@
         "workbench",
         "media",
         "make-media",
-        "show-media"
+        "show-media",
+        "h-intent-explore",
+        "h-setup-code",
+        "h-shape-workbench",
+        "h-curiosity-surprise",
+        "h-joy-creative-media",
+        "h-rabbit-creative-media",
+        "h-show-creative-media"
       ],
       "cost": "GPL-3.0 software; local compute and models are user costs; optional cloud/API nodes may cost",
       "localCloud": "Local-first with optional cloud/API nodes",
@@ -1931,7 +2075,9 @@
         "workbench",
         "media",
         "make-media",
-        "show-media"
+        "show-media",
+        "h-joy-creative-media",
+        "h-show-creative-media"
       ],
       "cost": "Apache-2.0 repo/model; local or rented GPU and checkpoint storage are the practical costs",
       "localCloud": "Local inference; cloud GPU is optional",
@@ -2052,7 +2198,9 @@
         "workbench",
         "media",
         "make-media",
-        "show-media"
+        "show-media",
+        "h-joy-creative-media",
+        "h-rabbit-creative-media"
       ],
       "cost": "MIT software; optional connected cloud models/media and agent services may cost",
       "localCloud": "Local editing/export with optional connected services",
@@ -2232,7 +2380,9 @@
         "crew",
         "models",
         "model-rabbit-hole",
-        "edge-open-models"
+        "edge-open-models",
+        "h-curiosity-unusual",
+        "h-edge-lower-refusal"
       ],
       "cost": "Technique is free to study; local compute, storage, and evaluation cost",
       "localCloud": "Usually local/offline; hosted services also exist",
@@ -2345,7 +2495,9 @@
         "api",
         "crew",
         "edge-open-models",
-        "show-agent"
+        "show-agent",
+        "h-budget-paid",
+        "h-edge-lower-refusal"
       ],
       "cost": "Free account/intro credit; prepaid and paid plans from $20/month listed on official pricing",
       "localCloud": "Cloud; enterprise hosting options are separate",

@@ -14,7 +14,7 @@ type AnswerMap = Record<string, string>;
 type CatalogOption = typeof catalog.options[number];
 type ModelOption = typeof modelCatalog.options[number];
 type Mode = "landing" | "quiz" | "results" | "map" | "modelFinder" | "compare";
-type ScoreComponents = { matchedSignals: number; patternBonus: number; curiosityBonus: number; statusAdjustment: number; total: number };
+type ScoreComponents = { matchedSignals: number; questionMatches: number; questionHits: string[]; patternBonus: number; curiosityBonus: number; constraintAdjustment: number; statusAdjustment: number; total: number };
 
 const patternOrder = ["home-base", "workbench", "specialist-crew", "local-layer"];
 
@@ -70,23 +70,30 @@ function buildShareUrl(view: "results" | "model", answers: AnswerMap, modelAnswe
   return url.toString();
 }
 
+const toolQuestionWeights: Record<string, number> = { goal: 3, tasks: 2, comfort: 5, autonomy: 2, data: 5, integrations: 2, collab: 2, budget: 5, shape: 2, experiment: 2, next: 1, joy: 3, rabbit: 2, show: 2, edge: 3 };
+const modelQuestionWeights: Record<string, number> = { hardware: 10, privacy: 5, task: 5, censorship: 5, budget: 4, setup: 3 };
+const setupRank = (value: string) => /high|deep/i.test(value) ? 3 : /medium/i.test(value) ? 2 : 1;
+const isHostedOnly = (tool: CatalogOption) => /^cloud$/i.test(tool.localCloud) || /vendor-hosted/i.test(tool.privacyControl);
+const isLocalOnly = (tool: CatalogOption) => /^(local|local-first|self-hosted)$/i.test(tool.localCloud) || /^local-first/i.test(tool.localCloud);
+const isPaidOnly = (tool: CatalogOption) => !/(free|open|apache|mit|agpl|gpl|public|community)/i.test(tool.cost) && /(paid|subscription|enterprise|\$)/i.test(tool.cost);
 function scoreToolComponents(tool: CatalogOption, answers: AnswerMap): ScoreComponents {
-  // Stable audit order: signal matches, primary pattern, curiosity, lifecycle status.
-  const matchedSignals = Object.values(answers).reduce((score, answer) => score + (tool.fitSignals.includes(answer) ? 2 : 0), 0);
-  const patternBonus = answers.shape === "home" && tool.pattern === "home-base" || answers.shape === "workbench" && tool.pattern === "workbench" || answers.shape === "crew" && tool.pattern === "specialist-crew" || answers.shape === "network" && tool.pattern === "local-layer" ? 1 : 0;
-  const curiosityBonus = answers.experiment === "unusual" || answers.experiment === "surprise" ? tool.fitSignals.includes("model-rabbit-hole") || tool.fitSignals.includes("edge-open-models") ? 3 : 0 : 0;
+  const questionHits = questions.filter(q => Boolean(answers[q.id]) && tool.fitSignals.includes(answers[q.id])).map(q => q.id);
+  const questionMatches = questionHits.reduce((n,id) => n + (toolQuestionWeights[id] ?? 1), 0);
+  const patternBonus = (answers.shape === "h-shape-home" && tool.pattern === "home-base") || (answers.shape === "h-shape-workbench" && tool.pattern === "workbench") || (answers.shape === "h-shape-crew" && tool.pattern === "specialist-crew") || (answers.shape === "h-shape-network" && tool.pattern === "local-layer") ? 2 : 0;
+  const curiosityBonus = (answers.experiment === "h-curiosity-unusual" || answers.experiment === "h-curiosity-surprise") && (tool.fitSignals.includes("h-joy-model-rabbit-hole") || tool.fitSignals.includes("h-edge-lower-refusal") || tool.fitSignals.includes("h-edge-open-models")) ? 2 : 0;
+  let constraintAdjustment = 0;
+  if (answers.comfort === "h-setup-no-code" && setupRank(tool.setupDifficulty) >= 3) constraintAdjustment -= 10;
+  if (answers.comfort === "h-setup-no-code" && setupRank(tool.setupDifficulty) === 1 && isHostedOnly(tool)) constraintAdjustment += 3;
+  if (answers.data === "h-data-local" && isHostedOnly(tool)) constraintAdjustment -= 12;
+  if (answers.data === "h-data-hosted" && isLocalOnly(tool)) constraintAdjustment -= 8;
+  if (answers.data === "h-data-hosted" && isHostedOnly(tool) && setupRank(tool.setupDifficulty) === 1) constraintAdjustment += 3;
+  if (answers.budget === "h-budget-free" && isPaidOnly(tool)) constraintAdjustment -= 8;
   const statusAdjustment = tool.status === "active" || tool.status === "active-technique" ? 0 : -12;
-  return { matchedSignals, patternBonus, curiosityBonus, statusAdjustment, total: matchedSignals + patternBonus + curiosityBonus + statusAdjustment };
+  return { matchedSignals: questionMatches, questionMatches, questionHits, patternBonus, curiosityBonus, constraintAdjustment, statusAdjustment, total: questionMatches + patternBonus + curiosityBonus + constraintAdjustment + statusAdjustment };
 }
-
 function scoreTool(tool: CatalogOption, answers: AnswerMap) { return scoreToolComponents(tool, answers).total; }
 
-function rankTools(answers: AnswerMap) {
-  return [...catalog.options].sort((a, b) => {
-    const score = scoreTool(b, answers) - scoreTool(a, answers);
-    return score || patternOrder.indexOf(a.pattern) - patternOrder.indexOf(b.pattern) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
-  });
-}
+function rankTools(answers: AnswerMap) { return [...catalog.options].sort((a,b) => { const score=scoreTool(b,answers)-scoreTool(a,answers); return score || patternOrder.indexOf(a.pattern)-patternOrder.indexOf(b.pattern) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); }); }
 
 function categoryCounts(answers: AnswerMap) {
   return questions.reduce<Record<string, number>>((counts, question) => {
@@ -113,91 +120,86 @@ function VersionLine() { return <span className="version-line">catalog v{catalog
 
 const questions: Question[] = [
   { id: "goal", kicker: "Waypoint 01 / intent", title: "What are you hoping an agent helps you do?", subtitle: "Pick the closest starting point. You can be more than one kind of person.", options: [
-    { label: "Make me faster at repeatable work", value: "automation", note: "Ops, research, inboxes, handoffs" }, { label: "Help me build and ship things", value: "build", note: "Code, prototypes, products" }, { label: "Think alongside me", value: "thinking", note: "Writing, planning, decisions" }, { label: "Explore what’s possible", value: "explore", note: "Experiments, weird workflows" },
+    { label: "Make me faster at repeatable work", value: "h-intent-automation", note: "Ops, research, inboxes, handoffs" }, { label: "Help me build and ship things", value: "h-intent-build", note: "Code, prototypes, products" }, { label: "Think alongside me", value: "h-intent-thinking", note: "Writing, planning, decisions" }, { label: "Explore what’s possible", value: "h-intent-explore", note: "Experiments, weird workflows" },
   ]},
   { id: "tasks", kicker: "Waypoint 02 / workload", title: "Which kind of work shows up most?", subtitle: "This helps us distinguish a chat app from a system that can take a route for you.", options: [
-    { label: "Short, focused tasks", value: "short" }, { label: "Multi-step projects", value: "long" }, { label: "Ongoing background work", value: "background" }, { label: "A mix — I want flexibility", value: "mix" },
+    { label: "Short, focused tasks", value: "h-work-short" }, { label: "Multi-step projects", value: "h-work-long" }, { label: "Ongoing background work", value: "h-work-background" }, { label: "A mix — I want flexibility", value: "h-work-mix" },
   ]},
   { id: "comfort", kicker: "Waypoint 03 / comfort", title: "How technical do you want the setup to feel?", subtitle: "No wrong answer. The best tool is the one you’ll actually use next week.", options: [
-    { label: "Open it and go", value: "no-code" }, { label: "Some settings are fine", value: "light-code" }, { label: "I like terminals and config", value: "code" }, { label: "I want to build the system", value: "deep-code" },
+    { label: "Open it and go", value: "h-setup-no-code" }, { label: "Some settings are fine", value: "h-setup-light-code" }, { label: "I like terminals and config", value: "h-setup-code" }, { label: "I want to build the system", value: "h-setup-deep-code" },
   ]},
   { id: "autonomy", kicker: "Waypoint 04 / autonomy", title: "How much should the agent do without asking?", subtitle: "Think of this as the size of the agent’s steering wheel.", options: [
-    { label: "Stay beside me", value: "copilot" }, { label: "Handle a step, then check in", value: "supervised" }, { label: "Run a whole workflow", value: "autonomous" }, { label: "Let me tune the boundary", value: "tunable" },
+    { label: "Stay beside me", value: "h-autonomy-copilot" }, { label: "Handle a step, then check in", value: "h-autonomy-supervised" }, { label: "Run a whole workflow", value: "h-autonomy-autonomous" }, { label: "Let me tune the boundary", value: "h-autonomy-tunable" },
   ]},
   { id: "data", kicker: "Waypoint 05 / privacy", title: "Where should your work and context live?", subtitle: "We’ll show options from hosted-first to local-first.", options: [
-    { label: "I’m happy with hosted tools", value: "hosted" }, { label: "A private workspace is important", value: "private" }, { label: "Local / self-hosted by default", value: "local" }, { label: "Different answer for different work", value: "hybrid" },
+    { label: "I’m happy with hosted tools", value: "h-data-hosted" }, { label: "A private workspace is important", value: "h-data-private" }, { label: "Local / self-hosted by default", value: "h-data-local" }, { label: "Different answer for different work", value: "h-data-hybrid" },
   ]},
   { id: "integrations", kicker: "Waypoint 06 / connective tissue", title: "What should your agent be able to reach?", subtitle: "Pick the world it needs to move through.", options: [
-    { label: "Browser, email, and documents", value: "browser" }, { label: "Code, files, and a terminal", value: "dev" }, { label: "APIs, databases, and internal tools", value: "api" }, { label: "Mostly a blank canvas", value: "blank" },
+    { label: "Browser, email, and documents", value: "h-connect-browser" }, { label: "Code, files, and a terminal", value: "h-connect-dev" }, { label: "APIs, databases, and internal tools", value: "h-connect-api" }, { label: "Mostly a blank canvas", value: "h-connect-blank" },
   ]},
   { id: "collab", kicker: "Waypoint 07 / team shape", title: "Who is this route for?", subtitle: "Different collaboration patterns call for different surfaces.", options: [
-    { label: "Just me", value: "solo" }, { label: "Me + a few collaborators", value: "small-team" }, { label: "A larger team with shared standards", value: "team" }, { label: "I’m designing for other people", value: "platform" },
+    { label: "Just me", value: "h-collab-solo" }, { label: "Me + a few collaborators", value: "h-collab-small-team" }, { label: "A larger team with shared standards", value: "h-collab-team" }, { label: "I’m designing for other people", value: "h-collab-platform" },
   ]},
   { id: "budget", kicker: "Waypoint 08 / reality check", title: "What kind of budget feels right for now?", subtitle: "We’ll include free and paid paths where they genuinely fit.", options: [
-    { label: "Free / open source first", value: "free" }, { label: "A small monthly tool budget", value: "small" }, { label: "I’ll pay for leverage", value: "paid" }, { label: "I’m comparing total cost", value: "total" },
+    { label: "Free / open source first", value: "h-budget-free" }, { label: "A small monthly tool budget", value: "h-budget-small" }, { label: "I’ll pay for leverage", value: "h-budget-paid" }, { label: "I’m comparing total cost", value: "h-budget-total" },
   ]},
   { id: "shape", kicker: "Waypoint 09 / workflow shape", title: "Which picture feels closest to your ideal?", subtitle: "Don’t overthink it — choose the shape you’d like to inhabit.", options: [
-    { label: "One calm home base", value: "home" }, { label: "A workbench with tools", value: "workbench" }, { label: "A small team of specialists", value: "crew" }, { label: "A network I can orchestrate", value: "network" },
+    { label: "One calm home base", value: "h-shape-home" }, { label: "A workbench with tools", value: "h-shape-workbench" }, { label: "A small team of specialists", value: "h-shape-crew" }, { label: "A network I can orchestrate", value: "h-shape-network" },
   ]},
   { id: "experiment", kicker: "Waypoint 10 / curiosity", title: "How much do you want to experiment?", subtitle: "Your results will include at least one path outside the obvious shortlist.", options: [
-    { label: "Give me the proven path", value: "proven" }, { label: "Show me one interesting alternative", value: "curious" }, { label: "I want the unusual stuff", value: "unusual" }, { label: "Surprise me", value: "surprise" },
+    { label: "Give me the proven path", value: "h-curiosity-proven" }, { label: "Show me one interesting alternative", value: "h-curiosity-curious" }, { label: "I want the unusual stuff", value: "h-curiosity-unusual" }, { label: "Surprise me", value: "h-curiosity-surprise" },
   ]},
   { id: "next", kicker: "Waypoint 11 / next move", title: "What would make a recommendation feel useful?", subtitle: "This shapes the explanation you’ll get at the end.", options: [
-    { label: "A clear first step", value: "step" }, { label: "A comparison I can share", value: "compare" }, { label: "A setup path with guardrails", value: "setup" }, { label: "A map of the whole landscape", value: "map" },
+    { label: "A clear first step", value: "h-next-step" }, { label: "A comparison I can share", value: "h-next-compare" }, { label: "A setup path with guardrails", value: "h-next-setup" }, { label: "A map of the whole landscape", value: "h-next-map" },
   ]},
   { id: "joy", kicker: "Waypoint 12 / the fun part", title: "When you want a challenge or something fun on your computer, what sounds appealing?", subtitle: "This is where the less-obvious routes can find you.", options: [
-    { label: "Scroll through new models and try strange ones", value: "model-rabbit-hole", note: "Hugging Face, Ollama, Unsloth" }, { label: "Make a small image, animation, or video", value: "show-media", note: "ComfyUI, Forge, Wan, OpenFilm" }, { label: "Build a character, world, or ongoing story", value: "roleplay", note: "SillyTavern, KoboldCpp, local models" }, { label: "Make an agent that actually does things", value: "agent-rabbit-hole", note: "OpenClaw, Hermes, Agent Zero" },
+    { label: "Scroll through new models and try strange ones", value: "h-joy-model-rabbit-hole", note: "Hugging Face, Ollama, Unsloth" }, { label: "Make a small image, animation, or video", value: "h-joy-creative-media", note: "ComfyUI, Forge, Wan, OpenFilm" }, { label: "Build a character, world, or ongoing story", value: "h-joy-roleplay", note: "SillyTavern, KoboldCpp, local models" }, { label: "Make an agent that actually does things", value: "h-joy-agent-rabbit-hole", note: "OpenClaw, Hermes, Agent Zero" },
   ]},
   { id: "rabbit", kicker: "Waypoint 13 / rabbit hole", title: "Which kind of rabbit hole would you happily lose an afternoon in?", subtitle: "You do not need a work reason for the thing you enjoy learning.", options: [
-    { label: "Model cards, checkpoints, and benchmarks", value: "model-rabbit-hole" }, { label: "Terminals, repos, and tiny command-line tools", value: "terminal-rabbit-hole" }, { label: "Workflows, nodes, and connected systems", value: "show-workflow" }, { label: "Editing, images, and moving pictures", value: "show-media" },
+    { label: "Model cards, checkpoints, and benchmarks", value: "h-rabbit-model-cards" }, { label: "Terminals, repos, and tiny command-line tools", value: "h-rabbit-terminal-rabbit-hole" }, { label: "Workflows, nodes, and connected systems", value: "h-rabbit-workflows" }, { label: "Editing, images, and moving pictures", value: "h-rabbit-creative-media" },
   ]},
   { id: "show", kicker: "Waypoint 14 / show and tell", title: "What would you most like to show a friend?", subtitle: "Your answer points toward a capability, not a job title.", options: [
-    { label: "A model running privately on my laptop", value: "show-model" }, { label: "A short image or video I made", value: "show-media" }, { label: "An agent completing a real task", value: "show-agent" }, { label: "A workflow I can draw and explain", value: "show-workflow" },
+    { label: "A model running privately on my laptop", value: "h-show-model" }, { label: "A short image or video I made", value: "h-show-creative-media" }, { label: "An agent completing a real task", value: "h-show-agent" }, { label: "A workflow I can draw and explain", value: "h-show-workflow" },
   ]},
   { id: "edge", kicker: "Waypoint 15 / edge of the map", title: "How close do you want to travel to the edge of the map?", subtitle: "We’ll keep the path legible, even when the options get unusual.", options: [
-    { label: "Keep me on the proven path", value: "edge-mainstream" }, { label: "Show me open models and local control", value: "edge-open-models" }, { label: "Show me lower-refusal and behavior-editing research", value: "edge-open-models" }, { label: "Give me one weird, delightful detour", value: "local-curiosity" },
+    { label: "Keep me on the proven path", value: "h-edge-mainstream" }, { label: "Show me open models and local control", value: "h-edge-open-models" }, { label: "Show me lower-refusal and behavior-editing research", value: "h-edge-lower-refusal" }, { label: "Give me one weird, delightful detour", value: "h-edge-local-curiosity" },
   ]},
 ];
 
 const modelQuestions: Question[] = [
   { id: "hardware", kicker: "Model route 01 / hardware", title: "What can the model actually run on?", subtitle: "A practical constraint is more useful than a benchmark number.", options: [
-    { label: "No GPU — cloud-only is fine", value: "no-gpu" }, { label: "RAM-only or CPU-friendly", value: "ram-only" }, { label: "About 8 GB of VRAM", value: "vram-8" }, { label: "About 12 GB of VRAM", value: "vram-12" }, { label: "24 GB class", value: "vram-24" }, { label: "48 GB or more", value: "vram-48" },
+    { label: "No GPU — cloud-only is fine", value: "m-hardware-no-gpu" }, { label: "RAM-only or CPU-friendly", value: "m-hardware-ram-only" }, { label: "About 8 GB of VRAM", value: "m-hardware-vram-8" }, { label: "About 12 GB of VRAM", value: "m-hardware-vram-12" }, { label: "24 GB class", value: "m-hardware-vram-24" }, { label: "48 GB or more", value: "m-hardware-vram-48" },
   ]},
   { id: "privacy", kicker: "Model route 02 / privacy", title: "Where should inference happen?", subtitle: "Local control, a deliberate hybrid, or the convenience of a hosted API.", options: [
-    { label: "Local-first", value: "local-first" }, { label: "Hybrid is sensible", value: "hybrid" }, { label: "Cloud is fine", value: "cloud-fine" },
+    { label: "Local-first", value: "m-privacy-local-first" }, { label: "Hybrid is sensible", value: "m-privacy-hybrid" }, { label: "Cloud is fine", value: "m-privacy-cloud" },
   ]},
   { id: "task", kicker: "Model route 03 / task", title: "What should this model help you make?", subtitle: "The model family matters as much as the harness around it.", options: [
-    { label: "Chat and reasoning", value: "chat" }, { label: "Code and terminal work", value: "code" }, { label: "Images", value: "images" }, { label: "Video", value: "video" }, { label: "Automation, search, and retrieval", value: "automation" },
+    { label: "Chat and reasoning", value: "m-task-chat" }, { label: "Code and terminal work", value: "m-task-code" }, { label: "Images", value: "m-task-images" }, { label: "Video", value: "m-task-video" }, { label: "Automation, search, and retrieval", value: "m-task-automation" },
   ]},
   { id: "censorship", kicker: "Model route 04 / posture", title: "How much provider policy should shape the route?", subtitle: "This is about control and behavior, not a promise about outputs.", options: [
-    { label: "I want lower-refusal / open exploration", value: "unrestricted" }, { label: "Balanced is fine", value: "balanced" }, { label: "Provider-policy is acceptable", value: "provider-policy" },
+    { label: "I want lower-refusal / open exploration", value: "m-posture-unrestricted" }, { label: "Balanced is fine", value: "m-posture-balanced" }, { label: "Provider-policy is acceptable", value: "m-posture-provider" },
   ]},
   { id: "budget", kicker: "Model route 05 / budget", title: "What kind of cost feels right?", subtitle: "Include the cost of hardware, hosting, and your own time.", options: [
-    { label: "Free / open weights first", value: "free" }, { label: "A small budget", value: "small" }, { label: "Paid for leverage", value: "paid" },
+    { label: "Free / open weights first", value: "m-budget-free" }, { label: "A small budget", value: "m-budget-small" }, { label: "Paid for leverage", value: "m-budget-paid" },
   ]},
   { id: "setup", kicker: "Model route 06 / rabbit hole", title: "How much setup do you want to own?", subtitle: "The right model is the one whose setup you will actually finish.", options: [
-    { label: "Easy and ready to use", value: "easy" }, { label: "Some tuning is welcome", value: "some-tuning" }, { label: "I like deep model rabbit holes", value: "deep" },
+    { label: "Easy and ready to use", value: "m-setup-easy" }, { label: "Some tuning is welcome", value: "m-setup-some-tuning" }, { label: "I like deep model rabbit holes", value: "m-setup-deep" },
   ]},
 ];
 
-function scoreModel(model: ModelOption, answers: AnswerMap) {
-  let score = 0;
-  const signals = model.fitSignals;
-  if (signals.includes(answers.hardware)) score += 5;
-  if (answers.hardware === "no-gpu" && model.localCloud === "Cloud") score += 5;
-  if (answers.hardware === "ram-only" && signals.includes("ram-only")) score += 5;
-  if (answers.privacy === "local-first" && model.localCloud.includes("Local")) score += 5;
-  if (answers.privacy === "cloud-fine" && model.localCloud.includes("Cloud")) score += 4;
-  if (answers.privacy === "hybrid" && (model.localCloud.includes("Local") || model.localCloud.includes("Cloud"))) score += 2;
-  if (signals.includes(answers.task)) score += 5;
-  if (answers.censorship === "unrestricted" && (signals.includes("unrestricted") || signals.includes("edge-open-models"))) score += 7;
-  if (answers.censorship === "provider-policy" && signals.includes("provider-policy")) score += 5;
-  if (answers.censorship === "balanced" && !signals.includes("unrestricted")) score += 2;
-  if (signals.includes(answers.budget)) score += 3;
-  if (answers.setup === "deep" && (signals.includes("model-rabbit-hole") || model.isLessMainstream)) score += 4;
-  if (answers.setup === "easy" && (signals.includes("proven") || model.localCloud === "Cloud")) score += 3;
-  return score;
+function modelHardwareRank(model: ModelOption) { const text = `${model.hardwareRequirement.vramTier} ${model.hardwareRequirement.notes ?? ""}`.toLowerCase(); if (model.localCloud.toLowerCase().includes("cloud") || text.includes("cloud-only") || text.includes("none locally")) return 0; if (text.includes("4–8") || text.includes("8–12") || text.includes("8–16")) return 8; if (text.includes("12–16")) return 12; if (text.includes("16–24") || text.includes("24 gb")) return 24; return 48; }
+function scoreModelComponents(model: ModelOption, answers: AnswerMap) {
+  const questionHits = modelQuestions.filter(q => Boolean(answers[q.id]) && model.fitSignals.includes(answers[q.id])).map(q => q.id);
+  const questionMatches = questionHits.reduce((n,id) => n + (modelQuestionWeights[id] ?? 1), 0);
+  const available = modelHardwareRank(model); const requested = answers.hardware;
+  let hardwareConstraint = requested === "m-hardware-no-gpu" ? (available === 0 ? 12 : -35) : requested === "m-hardware-ram-only" ? (available <= 8 ? 10 : -25) : requested === "m-hardware-vram-8" ? (available <= 8 ? 10 : -25) : requested === "m-hardware-vram-12" ? (available <= 12 ? 10 : -25) : requested === "m-hardware-vram-24" ? (available <= 24 ? 10 : -15) : 10;
+  let constraintAdjustment = hardwareConstraint;
+  if (answers.privacy === "m-privacy-local-first" && model.localCloud.toLowerCase().includes("cloud") && available === 0) constraintAdjustment -= 12;
+  if (answers.privacy === "m-privacy-cloud" && model.localCloud.toLowerCase().includes("local") && !model.localCloud.toLowerCase().includes("cloud")) constraintAdjustment -= 8;
+  if (answers.budget === "m-budget-free" && /usage-priced|paid api|prepaid/i.test(model.cost)) constraintAdjustment -= 8;
+  return { questionMatches, questionHits, hardwareConstraint, constraintAdjustment, total: questionMatches + constraintAdjustment };
 }
+function scoreModel(model: ModelOption, answers: AnswerMap) { return scoreModelComponents(model, answers).total; }
 
 function colorForPattern(pattern: string) { return pattern === "home-base" ? "cobalt" : pattern === "workbench" ? "vermilion" : pattern === "specialist-crew" ? "plum" : "mint"; }
 function Brand() { return <div className="brand"><span className="brand-mark"><Compass size={18} strokeWidth={1.8} /></span><span>AGENT ATLAS</span></div>; }
