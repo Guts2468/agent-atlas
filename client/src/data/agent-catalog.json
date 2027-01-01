@@ -3323,7 +3323,7 @@
         "Windows",
         "Linux"
       ],
-      "quickstartCommand": null,
+      "quickstartCommand": "Download the installer for your operating system from https://cursor.com/download",
       "quickstartSourceUrl": "https://cursor.com/download",
       "docsUrl": "https://cursor.com/product",
       "setupSourceNote": "Official download page documents desktop installers; the official docs route was not used because it returned unrelated content during verification."
@@ -3384,17 +3384,17 @@
       "why": "A flexible open-source route when the agent's extensions and provider configuration matter as much as the chat surface.",
       "strengths": "Desktop + CLI · provider choice · extensions",
       "tradeoff": "Provider and extension configuration is part of the setup",
-      "sourceUrl": "https://block.github.io/goose/",
-      "officialHomepage": "https://block.github.io/goose/",
+      "sourceUrl": "https://github.com/aaif-goose/goose",
+      "officialHomepage": "https://goose-docs.ai/",
       "installMethod": "download",
       "installPlatforms": [
         "macOS",
         "Linux",
         "Windows"
       ],
-      "quickstartCommand": "curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh | bash",
-      "quickstartSourceUrl": "https://block.github.io/goose/docs/getting-started/installation/",
-      "docsUrl": "https://block.github.io/goose/docs/getting-started/installation/",
+      "quickstartCommand": "curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash",
+      "quickstartSourceUrl": "https://goose-docs.ai/",
+      "docsUrl": "https://goose-docs.ai/",
       "setupSourceNote": "Official installation docs document desktop downloads, CLI installer, Homebrew, and provider setup."
     }
   ]
