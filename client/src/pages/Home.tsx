@@ -122,6 +122,26 @@ function scoreTool(tool: CatalogOption, answers: AnswerMap) { return scoreToolCo
 
 function rankTools(answers: AnswerMap) { return [...catalog.options].sort((a,b) => { const score=scoreTool(b,answers)-scoreTool(a,answers); return score || patternOrder.indexOf(a.pattern)-patternOrder.indexOf(b.pattern) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); }); }
 
+function shortlistTools(ranked: CatalogOption[], answers: AnswerMap) {
+  const active = ranked.filter(tool => tool.status === "active" || tool.status === "active-technique");
+  if (!active.length) return [];
+  const bestScore = scoreTool(active[0], answers);
+  const relevanceThreshold = Math.max(10, bestScore - 10);
+  const eligible = (tool: CatalogOption) => {
+    if (scoreTool(tool, answers) < relevanceThreshold) return false;
+    if (answers.comfort === "h-setup-no-code" && setupRank(tool.setupDifficulty) >= 3) return false;
+    if (answers.data === "h-data-local" && isHostedOnly(tool)) return false;
+    if (answers.data === "h-data-hosted" && isLocalOnly(tool)) return false;
+    if (answers.budget === "h-budget-free" && isPaidOnly(tool)) return false;
+    if (answers.goal === "h-intent-build" && tool.fitSignals.includes("h-joy-creative-media") && !tool.fitSignals.includes("h-intent-build")) return false;
+    return true;
+  };
+  // Relevance and score order come first. Different patterns can appear when
+  // they independently clear the relevance band; pattern diversity never
+  // displaces a stronger fit and never pads the shortlist.
+  return active.filter(eligible).slice(0, 3);
+}
+
 function categoryCounts(answers: AnswerMap) {
   return questions.reduce<Record<string, number>>((counts, question) => {
     const category = question.kicker.split(" / ")[1];
@@ -353,7 +373,7 @@ function ShareControls({ url, feedback }: { url: string; feedback: string }) {
 
 function Results({ answers, modelAnswers, onRestart, onBackToQuiz, onFindModel, onCompare }: { answers: AnswerMap; modelAnswers: AnswerMap; onRestart: () => void; onBackToQuiz: () => void; onFindModel: (tool: CatalogOption) => void; onCompare: () => void }) {
   const ranked = useMemo(() => rankTools(answers), [answers]);
-  const featured = useMemo(() => { const picked: CatalogOption[] = []; const patterns = new Set<string>(); for (const item of ranked) { if (item.status !== "active" && item.status !== "active-technique") continue; if (patterns.has(item.pattern)) continue; picked.push(item); patterns.add(item.pattern); if (picked.length === 3) break; } return picked; }, [ranked]);
+  const featured = useMemo(() => shortlistTools(ranked, answers), [ranked, answers]);
   const profile = answers.goal === "build" ? "the systems-minded builder" : answers.goal === "automation" ? "the workflow shaper" : answers.goal === "explore" ? "the curious cartographer" : answers.goal === "thinking" ? "the thoughtful operator" : "the open-ended experimenter";
   const shareUrl = buildShareUrl("results", answers, modelAnswers);
   return <main className="results-shell"><header className="topbar container"><Brand/><div className="result-actions"><ThemeControl/><button className="text-button" onClick={onCompare}><Table2 size={15}/> Full table</button><button className="text-button" onClick={onBackToQuiz}><SlidersHorizontal size={15}/> Adjust answers</button><button className="icon-button" onClick={onRestart} title="Restart"><RotateCcw size={17}/></button></div></header><section className="results-hero container"><div className="eyebrow"><span className="eyebrow-dot"/> Your field note is ready</div><h1>You’re <em>{profile}.</em></h1><p>There’s no one “best” agent for you — there’s a useful constellation. Start with the route that feels most natural, then borrow pieces from the others.</p><div className="result-stats"><div><b>{catalog.options.length}</b><span>catalog options</span></div><div><b>{Object.keys(answers).length}</b><span>signals considered</span></div><div><b>{catalog.lastUpdatedLabel}</b><span>last updated</span></div></div><ShareControls url={shareUrl} feedback={feedbackUrl(featured[0], featured, answers)}/></section><section className="recommendations container"><div className="recommendation-intro"><div><span className="section-index">02</span><h2>Your shortlist</h2></div><p>Ranked by fit, then intentionally varied so you can see more than one way forward.</p></div><div className="recommendation-grid">{featured.map((tool, index) => <ToolCard key={tool.id} tool={tool} index={index} answers={answers} onFindModel={() => onFindModel(tool)}/>)}</div></section><section className="next-section container"><div className="next-card"><div><div className="eyebrow">A useful next move</div><h2>Try the smallest version<br/><em>of the route.</em></h2><p>Give your top choice one real task. Not a benchmark. Not a toy prompt. A piece of work you already understand.</p></div><button className="primary-button">Build a tiny experiment <ArrowRight size={16}/></button></div><div className="keep-exploring"><div><span className="section-index">03</span><strong>Keep exploring</strong><p>Want to see beyond your shortlist? The full catalog includes local runtimes, creative tools, gateways, multi-agent frameworks, and less-mainstream research paths.</p></div><div className="trail-links"><button onClick={onCompare}><Table2 size={16}/> See the full table <ArrowRight size={14}/></button><button><Network size={16}/> {catalog.options.filter(item => item.pattern === "specialist-crew").length} specialist-crew options <ArrowRight size={14}/></button><button><Terminal size={16}/> {catalog.options.filter(item => item.pattern === "local-layer").length} local-layer options <ArrowRight size={14}/></button></div></div></section><footer className="site-footer container"><Brand/><span>Options, not verdicts.</span><VersionLine/><button className="text-button" onClick={onRestart}>Start over <ArrowRight size={14}/></button></footer></main>;
